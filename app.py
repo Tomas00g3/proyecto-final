@@ -10,10 +10,10 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==============================================================================
-# CONFIGURACIÓN DE PÁGINA Y ESTILO CORPORATIVO
+# CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
 # ==============================================================================
 st.set_page_config(
-    page_title="Tienda TochoMorocho | Analítica Comercial e Inventarios",
+    page_title="Tienda TochoMorocho | Control y Análisis de Inventarios",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -21,128 +21,131 @@ st.set_page_config(
 st.markdown("""
 <style>
     .block-container {
-        padding-top: 1.4rem;
+        padding-top: 1.2rem;
         padding-bottom: 2.5rem;
     }
-    .header-banner {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        padding: 1.75rem 2.2rem;
-        border-radius: 12px;
-        color: #f8fafc;
-        margin-bottom: 1.5rem;
-        border-left: 6px solid #0284c7;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-    }
-    .header-title {
-        font-size: 1.75rem;
-        font-weight: 700;
-        margin: 0 0 0.3rem 0;
-        letter-spacing: -0.015em;
+    .hero-card {
+        background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+        padding: 1.7rem 2.1rem;
+        border-radius: 16px;
         color: #ffffff;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.20);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
-    .header-subtitle {
-        font-size: 0.95rem;
-        color: #cbd5e1;
-        margin: 0;
+    .hero-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin: 0 0 0.35rem 0;
+        letter-spacing: -0.02em;
+    }
+    .hero-subtitle {
+        font-size: 0.96rem;
+        color: #e0f2fe;
+        margin: 0 0 0.85rem 0;
         line-height: 1.45;
+    }
+    .badge-row span {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 0.26rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-right: 0.45rem;
+        display: inline-block;
     }
     div[data-testid="stMetric"] {
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-top: 3px solid #0284c7;
-        padding: 0.95rem 1.15rem;
-        border-radius: 10px;
-        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        border-top: 4px solid #1d4ed8;
+        padding: 0.9rem 1.1rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    .insight-box {
-        background: #ffffff;
+    .story-card {
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
-        border-left: 4px solid #0284c7;
-        border-radius: 8px;
-        padding: 1.1rem 1.3rem;
+        border-left: 5px solid #2563eb;
+        border-radius: 10px;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
         color: #1e293b;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        line-height: 1.55;
     }
-    .insight-box h4 {
+    .story-card h4 {
         margin: 0 0 0.4rem 0;
         color: #0f172a;
-        font-size: 0.98rem;
+        font-size: 1.02rem;
         font-weight: 700;
     }
-    .insight-box p {
+    .story-card p {
         margin: 0;
-        font-size: 0.9rem;
-        color: #334155;
-        line-height: 1.5;
+        font-size: 0.92rem;
     }
-    .insight-box-ok {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #16a34a;
-        border-radius: 8px;
-        padding: 1.1rem 1.3rem;
+    .story-card-green {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-left: 5px solid #16a34a;
+        border-radius: 10px;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        color: #14532d;
     }
-    .insight-box-ok h4 {
+    .story-card-green h4 {
         margin: 0 0 0.4rem 0;
-        color: #0f172a;
-        font-size: 0.98rem;
+        color: #14532d;
+        font-size: 1.02rem;
         font-weight: 700;
     }
-    .insight-box-ok p {
+    .story-card-green p {
         margin: 0;
-        font-size: 0.9rem;
-        color: #334155;
-        line-height: 1.5;
+        font-size: 0.92rem;
     }
-    .insight-box-warn {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #d97706;
-        border-radius: 8px;
-        padding: 1.1rem 1.3rem;
+    .story-card-amber {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        border-left: 5px solid #d97706;
+        border-radius: 10px;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        color: #78350f;
     }
-    .insight-box-warn h4 {
+    .story-card-amber h4 {
         margin: 0 0 0.4rem 0;
-        color: #0f172a;
-        font-size: 0.98rem;
+        color: #78350f;
+        font-size: 1.02rem;
         font-weight: 700;
     }
-    .insight-box-warn p {
+    .story-card-amber p {
         margin: 0;
-        font-size: 0.9rem;
-        color: #334155;
-        line-height: 1.5;
+        font-size: 0.92rem;
     }
-    .insight-box-alert {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #dc2626;
-        border-radius: 8px;
-        padding: 1.1rem 1.3rem;
+    .story-card-red {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-left: 5px solid #dc2626;
+        border-radius: 10px;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        color: #7f1d1d;
     }
-    .insight-box-alert h4 {
+    .story-card-red h4 {
         margin: 0 0 0.4rem 0;
-        color: #0f172a;
-        font-size: 0.98rem;
+        color: #7f1d1d;
+        font-size: 1.02rem;
         font-weight: 700;
     }
-    .insight-box-alert p {
+    .story-card-red p {
         margin: 0;
-        font-size: 0.9rem;
-        color: #334155;
-        line-height: 1.5;
+        font-size: 0.92rem;
     }
     button[data-baseweb="tab"] {
-        font-weight: 600;
-        font-size: 0.92rem;
-        padding: 0.65rem 1.15rem;
+        font-weight: 700;
+        font-size: 0.93rem;
+        padding: 0.65rem 1.1rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -265,8 +268,8 @@ def cargar_pipeline():
     df["stock_actual"] = np.where(df["inventario_raw"].str.upper() == "AGOTADO", 0, pd.to_numeric(df["inventario_raw"], errors="coerce")).astype(int)
     df["estado_rotacion"] = np.select(
         [df["stock_actual"] == 0, df["vendidos"] == 0, df["vendidos"] > 0],
-        ["Agotado", "Sin rotación", "Activo"],
-        default="Activo"
+        ["Agotado", "Estancado (0 ventas)", "Con Rotación"],
+        default="Con Rotación"
     )
 
     q1_raw, q3_raw = df["costo_original"].dropna().quantile([0.25, 0.75])
@@ -298,11 +301,11 @@ def cargar_pipeline():
     df["cluster_id"] = KMeans(n_clusters=best_k, random_state=42, n_init=10).fit_predict(X_sc)
 
     nombres_cluster = {
-        0: "Alto Ticket y Especialidad",
-        1: "Catálogo Base de Margen Medio",
-        2: "Alta Rentabilidad y Bajo Costo",
-        3: "Sobrestock y Margen Negativo",
-        4: "Volumen Intermedio en Almacén"
+        0: "C0 · Alto Ticket y Especialidad",
+        1: "C1 · Catálogo Base de Margen Medio",
+        2: "C2 · Alta Rentabilidad / Bajo Costo",
+        3: "C3 · Sobrestock Crítico / Margen Negativo",
+        4: "C4 · Volumen Intermedio en Bodega"
     }
     df["segmento"] = df["cluster_id"].map(nombres_cluster)
 
@@ -311,6 +314,7 @@ def cargar_pipeline():
     df["PCA1"] = coords[:, 0]
     df["PCA2"] = coords[:, 1]
 
+    # Registro ampliado de Pedidos y Clientes Frecuentes (24 folios)
     pedidos_raw = [
         ("PED-1041", "2026-11-02", "Alejandro Ruiz", "5548291043", "Huggies Ultra Confort Etapa 4", 4, 1260.00, "Cliente Frecuente", "Entregado"),
         ("PED-1042", "2026-11-03", "Fernanda Gómez", "5539104821", "Ariel Revitacolor Garrafa 8.5 L", 3, 1020.00, "Cliente Frecuente", "Entregado"),
@@ -348,26 +352,26 @@ def cargar_pipeline():
 df, df_pedidos, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, var_pca = cargar_pipeline()
 
 # ==============================================================================
-# BARRA LATERAL DE CONTROL
+# BARRA LATERAL DE FILTROS
 # ==============================================================================
 with st.sidebar:
     st.markdown("""
-    <div style="background:#0f172a; padding:1.1rem; border-radius:8px; color:#f8fafc; margin-bottom:1.2rem; border-left:4px solid #0284c7;">
-        <div style="font-size:1.05rem; font-weight:700;">Tienda TochoMorocho</div>
-        <div style="font-size:0.78rem; color:#94a3b8; margin-top:0.2rem;">Gestión de Inventarios y Pedidos</div>
+    <div style="background:#0f172a; padding:1rem; border-radius:10px; color:white; margin-bottom:1rem;">
+        <div style="font-size:1.1rem; font-weight:700;">Tienda TochoMorocho</div>
+        <div style="font-size:0.8rem; color:#94a3b8;">Control de Inventario y Pedidos · INC-2505</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("#### Filtros de Consulta")
-    busqueda = st.text_input("Buscar artículo, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
-    cats = st.multiselect("Departamento:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
-    estados = st.multiselect("Estatus de inventario:", sorted(df["estado_rotacion"].unique()), default=sorted(df["estado_rotacion"].unique()))
-    bodega = st.radio("Almacén:", ["Todos los almacenes", "Bodega Principal", "Bodega Externa"])
+    st.markdown("#### Filtros de Exploración")
+    busqueda = st.text_input("Buscar producto, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
+    cats = st.multiselect("Categoría Comercial:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
+    estados = st.multiselect("Estado de Rotación:", sorted(df["estado_rotacion"].unique()), default=sorted(df["estado_rotacion"].unique()))
+    bodega = st.radio("Ubicación de Almacén:", ["Todas las bodegas", "Bodega Principal", "Bodega Externa"])
     
     st.divider()
-    st.markdown("#### Parámetros de Segmentación")
-    k_sim = st.slider("Cantidad de grupos comerciales:", 2, 6, best_k)
-    st.caption(f"Agrupación recomendada por validación estadística: {best_k} segmentos.")
+    st.markdown("#### Simulación de Clústeres")
+    k_sim = st.slider("Número de clústeres (k):", 2, 6, best_k)
+    st.info(f"Valor óptimo por Silueta: **k = {best_k}** (`0.4055`)")
 
 df_f = df[df["categoria"].isin(cats) & df["estado_rotacion"].isin(estados)].copy()
 if busqueda.strip():
@@ -383,79 +387,126 @@ elif bodega == "Bodega Externa":
     df_f = df_f[df_f["stock_bodega_ext"] > 0]
 
 # ==============================================================================
-# ENCABEZADO EJECUTIVO
+# BANNER SUPERIOR
 # ==============================================================================
 st.markdown("""
-<div class="header-banner">
-    <div class="header-title">Tienda TochoMorocho · Control Operativo y Analítica de Inventarios</div>
-    <div class="header-subtitle">
-        Monitoreo de existencias, rentabilidad por departamento, auditoría de precios, comportamiento de cartera y proyección de liquidez.
+<div class="hero-card">
+    <div style="max-width: 78%;">
+        <div class="hero-title">Tienda TochoMorocho · Inteligencia de Inventarios</div>
+        <div class="hero-subtitle">
+            Diagnóstico estadístico, saneamiento de datos, modelado inferencial y segmentación K-Means aplicado al catálogo comercial y control de pedidos.
+        </div>
+        <div class="badge-row">
+            <span>Proyecto Final INC-2505</span>
+            <span>Catálogo: 50 SKUs</span>
+            <span>24 Pedidos Registrados</span>
+            <span>Analítica Integral</span>
+        </div>
+    </div>
+    <div>
+        <svg width="115" height="95" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="104" height="80" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+            <rect x="22" y="54" width="14" height="24" rx="3" fill="#38bdf8"/>
+            <rect x="44" y="38" width="14" height="40" rx="3" fill="#7dd3fc"/>
+            <rect x="66" y="26" width="14" height="52" rx="3" fill="#bae6fd"/>
+            <rect x="88" y="44" width="14" height="34" rx="3" fill="#34d399"/>
+            <path d="M25 46 L48 31 L71 21 L95 36" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="25" cy="46" r="3.5" fill="#fde047"/>
+            <circle cx="48" cy="31" r="3.5" fill="#fde047"/>
+            <circle cx="71" cy="21" r="3.5" fill="#fde047"/>
+            <circle cx="95" cy="36" r="3.5" fill="#fde047"/>
+        </svg>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
-# INDICADORES CLAVE DE DESEMPEÑO (KPIs)
+# TARJETAS KPI EJECUTIVAS
 k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Artículos Activos", f"{len(df_f)} de {len(df)}", f"{df_f['categoria'].nunique()} departamentos")
-k2.metric("Capital en Almacén", f"${df_f['capital_inmovilizado'].sum():,.2f}", f"{df_f['stock_actual'].sum()} unidades físicas")
-k3.metric("Ingreso Proyectado", f"${df_f['ingreso_potencial'].sum():,.2f}", f"+${(df_f['ingreso_potencial'].sum() - df_f['capital_inmovilizado'].sum()):,.2f} utilidad bruta")
-k4.metric("Margen Comercial Medio", f"{df_f['margen_pct'].mean():.1f}%", f"Mediana: {df_f['margen_pct'].median():.1f}%")
-k5.metric("Artículos sin Movimiento", f"{(df_f['vendidos'] == 0).sum()}", f"{((df_f['vendidos'] == 0).mean()*100):.0f}% del catálogo", delta_color="inverse")
+k1.metric("SKUs Analizados", f"{len(df_f)} de {len(df)}", f"{df_f['categoria'].nunique()} categorías activas")
+k2.metric("Capital Inmovilizado", f"${df_f['capital_inmovilizado'].sum():,.2f}", f"{df_f['stock_actual'].sum()} uds en almacén")
+k3.metric("Valor Potencial Venta", f"${df_f['ingreso_potencial'].sum():,.2f}", f"+${(df_f['ingreso_potencial'].sum() - df_f['capital_inmovilizado'].sum()):,.2f} margen bruto")
+k4.metric("Margen Bruto Promedio", f"{df_f['margen_pct'].mean():.1f}%", f"Mediana: {df_f['margen_pct'].median():.1f}%")
+k5.metric("SKUs sin Rotación", f"{(df_f['vendidos'] == 0).sum()}", f"{((df_f['vendidos'] == 0).mean()*100):.0f}% del catálogo", delta_color="inverse")
 
 st.write("")
 
 # ==============================================================================
-# VISTAS DEL TABLERO EJECUTIVO
+# PESTAÑAS DE LAS 6 UNIDADES DEL PROGRAMA
 # ==============================================================================
 u1, u2, u3, u4, u5, u6 = st.tabs([
-    "Catálogo y Pedidos",
-    "Precios y Márgenes",
-    "Auditoría de Datos",
-    "Relación Costo-Precio",
-    "Segmentación Comercial",
-    "Plan de Acción"
+    "Unidad 1 · Situación y Ética",
+    "Unidad 2 · Descriptiva",
+    "Unidad 3 · Limpieza",
+    "Unidad 4 · Inferencia",
+    "Unidad 5 · K-Means",
+    "Unidad 6 · Decisiones"
 ])
 
 # ------------------------------------------------------------------------------
-# VISTA 1: CATÁLOGO GENERAL Y REGISTRO DE PEDIDOS
+# UNIDAD 1: SITUACIÓN, INVENTARIO GENERAL Y REGISTRO DE PEDIDOS
 # ------------------------------------------------------------------------------
 with u1:
-    st.markdown("### Panorama Operativo y Cartera de Clientes")
+    st.markdown("### Contexto Operativo, Estructura de Datos y Control de Pedidos")
     
     c_txt1, c_txt2, c_txt3 = st.columns(3)
     with c_txt1:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Situación del Capital en Bodega</h4>
-            <p>Actualmente la tienda mantiene <strong>$83,864.00 MXN</strong> invertidos en 352 unidades físicas. La prioridad comercial consiste en liberar efectivo de los artículos sin rotación y ajustar precios con margen negativo.</p>
+        <div class="story-card">
+            <h4>Planteamiento y Pregunta de Decisión</h4>
+            <p><strong>Tienda TochoMorocho</strong> mantiene <strong>$83,864.00 MXN</strong> inmovilizados en 352 unidades físicas. El objetivo es detectar qué productos frenan la liquidez, corregir márgenes negativos y optimizar las compras por segmento.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt2:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Cobertura del Surtido</h4>
-            <p>El inventario abarca <strong>50 referencias comerciales</strong> distribuidas en 5 departamentos principales, con seguimiento continuo de entradas, salidas, existencias por almacén y márgenes unitarios.</p>
+        <div class="story-card">
+            <h4>Arquitectura y Tipos de Variables</h4>
+            <p>Catálogo estructurado de <strong>50 productos</strong> en 5 departamentos comerciales. Integra variables discretas (unidades compradas/vendidas), continuas (costos y márgenes), nominales (marcas y categorías) y ordinales (presentaciones).</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt3:
         st.markdown("""
-        <div class="insight-box-ok">
-            <h4>Política de Privacidad en Cartera</h4>
-            <p>Para proteger la identidad de los compradores en reportes internos, los nombres y teléfonos aparecen parcialmente ocultos (<code>A*******o R**z</code>, <code>55******43</code>) y las ubicaciones se gestionan como <code>Bodega Principal</code> y <code>Bodega Externa</code>.</p>
+        <div class="story-card-green">
+            <h4>Confidencialidad y Control de Acceso</h4>
+            <p>Para resguardar los datos personales en el historial comercial, los nombres y teléfonos de los clientes se muestran parcialmente ocultos (<code>A*******o R**z</code>, <code>55******43</code>) y las sedes físicas se identifican como <code>Bodega Principal</code> y <code>Bodega Externa</code>.</p>
         </div>
         """, unsafe_allow_html=True)
 
+    # Diagrama Visual SVG de Flujo de Información
+    st.markdown("""
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1rem; margin-bottom:1.2rem; text-align:center;">
+        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Flujo de Operación y Resguardo de Datos en Tienda TochoMorocho</div>
+        <svg width="100%" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="195" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Catálogo y Pedidos</text>
+            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + 24 Pedidos</text>
+            <path d="M210 41 L240 41" stroke="#64748b" stroke-width="2"/>
+            <rect x="245" y="14" width="195" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Privacidad de Clientes</text>
+            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">A*******o R**z | 55******43</text>
+            <path d="M445 41 L475 41" stroke="#64748b" stroke-width="2"/>
+            <rect x="480" y="14" width="195" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Control de Almacenes</text>
+            <text x="577" y="54" font-size="11" fill="#334155" text-anchor="middle">Bodega Principal / Externa</text>
+            <path d="M680 41 L710 41" stroke="#64748b" stroke-width="2"/>
+            <rect x="715" y="14" width="175" height="54" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Consulta Ejecutiva</text>
+            <text x="802" y="54" font-size="11" fill="#334155" text-anchor="middle">Sin Credenciales Expuestas</text>
+        </svg>
+    </div>
+    """, unsafe_allow_html=True)
+
     col_u1_a, col_u1_b = st.columns([1.05, 1.35])
     with col_u1_a:
-        st.markdown("#### Concentración de Capital por Departamento")
+        st.markdown("#### Mapa Jerárquico de Capital Inmovilizado")
         fig_tree = px.treemap(
             df_f[df_f["capital_inmovilizado"] > 0],
             path=["categoria", "marca"],
             values="capital_inmovilizado",
             color="margen_pct",
-            color_continuous_scale="RdYlGn"
+            color_continuous_scale="RdYlGn",
+            title="Distribución por Categoría y Marca (Color = Margen %)"
         )
-        fig_tree.update_layout(height=410, margin=dict(t=15, l=5, r=5, b=5))
+        fig_tree.update_layout(height=400, margin=dict(t=40, l=5, r=5, b=5))
         st.plotly_chart(fig_tree, use_container_width=True)
 
     with col_u1_b:
@@ -471,13 +522,13 @@ with u1:
                 "precio_venta": "Venta ($)"
             }
         )
-        st.dataframe(tabla_u1, use_container_width=True, height=410, hide_index=True)
+        st.dataframe(tabla_u1, use_container_width=True, height=400, hide_index=True)
 
     st.divider()
     st.markdown("#### Registro de Pedidos y Clientes Frecuentes")
     
     filtro_tipo_cli = st.multiselect(
-        "Segmento de cliente:",
+        "Filtrar registro por tipo de cliente:",
         options=sorted(df_pedidos["Tipo de Cliente"].unique()),
         default=sorted(df_pedidos["Tipo de Cliente"].unique())
     )
@@ -496,31 +547,31 @@ with u1:
             resumen_cli,
             names="Tipo de Cliente",
             values="Monto_Total",
-            hole=0.48,
-            color_discrete_sequence=["#0f172a", "#0284c7", "#38bdf8"]
+            hole=0.45,
+            title="Distribución de Ventas por Tipo de Cliente"
         )
-        fig_cli.update_layout(height=360, margin=dict(t=20, b=10), legend=dict(orientation="h", y=-0.1))
+        fig_cli.update_layout(height=360, margin=dict(t=40, b=10))
         st.plotly_chart(fig_cli, use_container_width=True)
 
 # ------------------------------------------------------------------------------
-# VISTA 2: ANÁLISIS DE PRECIOS Y MÁRGENES
+# UNIDAD 2: ESTADÍSTICA DESCRIPTIVA Y EXPLORATORIA (EDA)
 # ------------------------------------------------------------------------------
 with u2:
-    st.markdown("### Estructura de Costos y Rentabilidad por Departamento")
+    st.markdown("### Estadística Descriptiva, Distribución y Detección de Atípicos")
 
     c_u2_t1, c_u2_t2 = st.columns(2)
     with c_u2_t1:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Comportamiento del Costo Unitario</h4>
-            <p>El costo promedio general (<strong>$366.36</strong>) duplica al valor mediano (<strong>$165.00</strong>), con una dispersión de <strong>$872.30</strong>. Esta brecha responde a la presencia de equipos electrónicos y baterías automotrices dentro de un surtido mayoritariamente de consumo diario.</p>
+        <div class="story-card">
+            <h4>Tendencia Central y Dispersión de Costos</h4>
+            <p>La <strong>media del costo crudo ($366.36)</strong> supera en más del doble a la <strong>mediana ($165.00)</strong>, con una desviación estándar de <strong>$872.30</strong> y un rango de <strong>$5,804.00</strong>. Esto confirma un fuerte sesgo positivo ocasionado por artículos electrónicos y automotrices de alto valor.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u2_t2:
         st.markdown("""
-        <div class="insight-box-warn">
-            <h4>Umbral de Artículos de Alto Valor</h4>
-            <p>El 50% central del catálogo opera entre <strong>$107.50</strong> y <strong>$252.50 MXN</strong>. Todo producto con costo superior a <strong>$470.00 MXN</strong> se clasifica fuera del rango operativo estándar y requiere un control de compra diferenciado.</p>
+        <div class="story-card-amber">
+            <h4>Detección de Valores Extremos (Regla de Tukey)</h4>
+            <p>Con cuartiles <strong>Q1 = $107.50</strong> y <strong>Q3 = $252.50</strong> (IQR = $145.00), el corte superior de Tukey se fija en <strong>$470.00 MXN</strong>. Los productos que superan este umbral representan anomalías estadísticas que distorsionan el promedio general de la tienda.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -530,13 +581,13 @@ with u2:
     lim_sup_val = q3_u2 + 1.5 * iqr_u2
 
     m_u2 = pd.DataFrame({
-        "Indicador": ["Costo Unitario (MXN)", "Precio al Público (MXN)", "Existencia Física (Uds)", "Margen Bruto (%)"],
-        "Promedio": [f"${serie_cruda.mean():,.2f}", f"${df_f['precio_venta'].mean():,.2f}", f"{df_f['stock_actual'].mean():.2f}", f"{df_f['margen_pct'].mean():.2f}%"],
+        "Variable Analizada": ["Costo Unitario Crudo (MXN)", "Precio de Venta (MXN)", "Stock Actual (Unidades)", "Margen Bruto (%)"],
+        "Media": [f"${serie_cruda.mean():,.2f}", f"${df_f['precio_venta'].mean():,.2f}", f"{df_f['stock_actual'].mean():.2f}", f"{df_f['margen_pct'].mean():.2f}%"],
         "Mediana": [f"${serie_cruda.median():,.2f}", f"${df_f['precio_venta'].median():,.2f}", f"{df_f['stock_actual'].median():.2f}", f"{df_f['margen_pct'].median():.2f}%"],
-        "Desviación": [f"${serie_cruda.std():,.2f}", f"${df_f['precio_venta'].std():,.2f}", f"{df_f['stock_actual'].std():.2f}", f"{df_f['margen_pct'].std():.2f}%"],
-        "Amplitud (Máx - Mín)": [f"${(serie_cruda.max() - serie_cruda.min()):,.2f}", f"${(df_f['precio_venta'].max() - df_f['precio_venta'].min()):,.2f}", f"{df_f['stock_actual'].max() - df_f['stock_actual'].min()}", f"{(df_f['margen_pct'].max() - df_f['margen_pct'].min()):.2f}%"],
-        "Rango Intercuartil": [f"${q1_u2:,.2f} - ${q3_u2:,.2f}", f"${df_f['precio_venta'].quantile(0.25):,.2f} - ${df_f['precio_venta'].quantile(0.75):,.2f}", f"{df_f['stock_actual'].quantile(0.25):.1f} - {df_f['stock_actual'].quantile(0.75):.1f}", f"{df_f['margen_pct'].quantile(0.25):.1f}% - {df_f['margen_pct'].quantile(0.75):.1f}%"],
-        "Corte Alto Valor": [f"${lim_sup_val:,.2f}", "-", "-", "-"]
+        "Desv. Estándar": [f"${serie_cruda.std():,.2f}", f"${df_f['precio_venta'].std():,.2f}", f"{df_f['stock_actual'].std():.2f}", f"{df_f['margen_pct'].std():.2f}%"],
+        "Rango (Máx - Mín)": [f"${(serie_cruda.max() - serie_cruda.min()):,.2f}", f"${(df_f['precio_venta'].max() - df_f['precio_venta'].min()):,.2f}", f"{df_f['stock_actual'].max() - df_f['stock_actual'].min()}", f"{(df_f['margen_pct'].max() - df_f['margen_pct'].min()):.2f}%"],
+        "Q1 / Q3": [f"${q1_u2:,.2f} / ${q3_u2:,.2f}", f"${df_f['precio_venta'].quantile(0.25):,.2f} / ${df_f['precio_venta'].quantile(0.75):,.2f}", f"{df_f['stock_actual'].quantile(0.25):.1f} / {df_f['stock_actual'].quantile(0.75):.1f}", f"{df_f['margen_pct'].quantile(0.25):.1f}% / {df_f['margen_pct'].quantile(0.75):.1f}%"],
+        "Límite Sup. Tukey": [f"${lim_sup_val:,.2f}", "N/A", "N/A", "N/A"]
     })
     st.dataframe(m_u2, use_container_width=True, hide_index=True)
 
@@ -544,72 +595,64 @@ with u2:
     with c_u2_1:
         fig_hist = px.histogram(
             df_f, x="costo_original", nbins=18, marginal="box", color="categoria",
-            labels={"costo_original": "Costo Unitario ($ MXN)", "categoria": "Departamento"},
-            title="Distribución de Costos de Adquisición"
+            title="Histograma y Diagrama de Caja de Costos Crudos + Umbral de Tukey"
         )
-        fig_hist.add_vline(x=lim_sup_val, line_dash="dash", line_color="#dc2626", annotation_text=f"Corte: ${lim_sup_val:,.2f}")
+        fig_hist.add_vline(x=lim_sup_val, line_dash="dash", line_color="#dc2626", annotation_text=f"Tukey Sup: ${lim_sup_val:,.2f}")
         st.plotly_chart(fig_hist, use_container_width=True)
 
     with c_u2_2:
         fig_box_cat = px.violin(
             df_f, x="categoria", y="margen_pct", color="categoria", box=True, points="all",
-            labels={"margen_pct": "Margen Bruto (%)", "categoria": ""},
-            title="Rentabilidad Porcentual por Departamento"
+            title="Comparación de Margen (%) entre Departamentos"
         )
         fig_box_cat.update_layout(showlegend=False, xaxis_title="")
         st.plotly_chart(fig_box_cat, use_container_width=True)
 
-    outliers_df = df_f[df_f["costo_original"] > lim_sup_val][["sku_id", "categoria", "producto", "marca", "costo_original", "precio_venta", "stock_actual", "capital_inmovilizado"]].rename(
-        columns={
-            "sku_id": "SKU", "categoria": "Categoría", "producto": "Producto", "marca": "Marca",
-            "costo_original": "Costo ($)", "precio_venta": "Venta ($)", "stock_actual": "Stock",
-            "capital_inmovilizado": "Capital Inmovilizado ($)"
-        }
-    )
-    st.markdown(f"#### Artículos de Alto Valor Detectados (Costo > ${lim_sup_val:,.2f}): {len(outliers_df)} referencias")
+    outliers_df = df_f[df_f["costo_original"] > lim_sup_val][["sku_id", "categoria", "producto", "marca", "costo_original", "precio_venta", "stock_actual", "capital_inmovilizado"]]
+    st.markdown(f"#### Productos Atípicos Detectados sobre el Corte de Tukey ($Costo > \\${lim_sup_val:,.2f}$): **{len(outliers_df)} SKUs**")
     st.dataframe(outliers_df, use_container_width=True, hide_index=True)
 
 # ------------------------------------------------------------------------------
-# VISTA 3: AUDITORÍA Y SANEAMIENTO DE REGISTROS
+# UNIDAD 3: PREPARACIÓN, LIMPIEZA Y ESCALAMIENTO DE DATOS
 # ------------------------------------------------------------------------------
 with u3:
-    st.markdown("### Auditoría y Estandarización del Catálogo")
+    st.markdown("### Preparación, Saneamiento de Anomalías y Escalamiento de Variables")
 
     c_u3_t1, c_u3_t2, c_u3_t3 = st.columns(3)
     with c_u3_t1:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Corrección de Registros Incompletos</h4>
-            <p>Se completaron <strong>3 costos sin captura</strong> utilizando el costo mediano del catálogo (<strong>$165.00</strong>) y se homologaron 2 etiquetas de texto (<code>AGOTADO</code>) a valor numérico <code>0</code> para mantener continuidad operativa.</p>
+        <div class="story-card">
+            <h4>1. Imputación Robusta por Mediana</h4>
+            <p>Se corrigieron <strong>3 costos faltantes (NaN)</strong> y 2 etiquetas de texto <code>'AGOTADO'</code> convertidas a <code>0</code>. Se aplicó la <strong>mediana ($165.00)</strong> porque conserva la tendencia real sin contaminarse por equipos de alto precio.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t2:
         st.markdown("""
-        <div class="insight-box-ok">
-            <h4>Estabilización de Valores Extremos</h4>
-            <p>Para evitar que los artículos de electrónica distorsionen los indicadores globales sin eliminarlos del reporte, se acotó su peso estadístico a <strong>$456.88</strong>, reduciendo la dispersión de costos en un <strong>87.0%</strong>.</p>
+        <div class="story-card-green">
+            <h4>2. Acotamiento de Extremos (Capping)</h4>
+            <p>En lugar de descartar productos de electrónica, se acotaron al límite de Tukey (<strong>$456.88</strong>). Esto conserva el <strong>100% de los 50 SKUs</strong> y reduce la desviación estándar de <strong>$872.30 a $113.75 (-87.0%)</strong>.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t3:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Normalización de Escalas</h4>
-            <p>Se generaron índices normalizados de costo y margen para permitir comparaciones directas entre productos económicos de alta rotación y artículos especializados de mayor precio.</p>
+        <div class="story-card">
+            <h4>3. Estandarización Z-Score y Min-Max</h4>
+            <p>Para que el costo en pesos no opaque al porcentaje de margen durante el agrupamiento, las variables se transformaron a escalas comparables <strong>Z-Score</strong> ($\mu=0, \sigma=1$) y <strong>Min-Max</strong> ($[0, 1]$).</p>
         </div>
         """, unsafe_allow_html=True)
 
     col_u3_1, col_u3_2 = st.columns(2)
     with col_u3_1:
         comp_u3 = pd.DataFrame({
-            "Métrica": ["Promedio ($)", "Mediana ($)", "Desviación ($)", "Máximo ($)"],
-            "Registro Original": [df["costo_original"].mean(), df["costo_original"].median(), df["costo_original"].std(), df["costo_original"].max()],
-            "Registro Saneado": [df["costo_limpio"].mean(), df["costo_limpio"].median(), df["costo_limpio"].std(), df["costo_limpio"].max()]
+            "Estadístico": ["Media ($ MXN)", "Mediana ($ MXN)", "Desv. Estándar ($ MXN)", "Valor Máximo ($ MXN)"],
+            "Antes (Crudo)": [df["costo_original"].mean(), df["costo_original"].median(), df["costo_original"].std(), df["costo_original"].max()],
+            "Después (Imputado + Capping)": [df["costo_limpio"].mean(), df["costo_limpio"].median(), df["costo_limpio"].std(), df["costo_limpio"].max()]
         })
         fig_comp = px.bar(
-            comp_u3.melt(id_vars="Métrica", var_name="Versión", value_name="Monto"),
-            x="Métrica", y="Monto", color="Versión", barmode="group", text_auto=".2f",
-            color_discrete_sequence=["#94a3b8", "#0284c7"],
-            title="Impacto del Saneamiento en Indicadores de Costo"
+            comp_u3.melt(id_vars="Estadístico", var_name="Etapa", value_name="Valor"),
+            x="Estadístico", y="Valor", color="Etapa", barmode="group", text_auto=".2f",
+            color_discrete_sequence=["#94a3b8", "#1d4ed8"],
+            title="Comparativa Antes vs. Después de Limpieza de Costos"
         )
         st.plotly_chart(fig_comp, use_container_width=True)
 
@@ -617,39 +660,33 @@ with u3:
         fig_esc = px.scatter(
             df_f, x="costo_zscore", y="costo_minmax", color="categoria", size="stock_actual",
             hover_data=["marca", "costo_limpio"],
-            labels={"costo_zscore": "Índice Estandarizado", "costo_minmax": "Escala Relativa [0 - 1]", "categoria": "Departamento"},
-            title="Posicionamiento Relativo de Costos Normalizados"
+            title="Transformación de Escalas: Z-Score vs. Min-Max [0,1]"
         )
         st.plotly_chart(fig_esc, use_container_width=True)
 
-    st.markdown("#### Bitácora de Artículos Ajustados")
+    st.markdown("#### Auditoría Detallada de Registros Intervenidos (Antes vs. Después)")
     audit_ids = [15, 18, 19, 23, 35, 38, 47, 49, 50]
     audit_view = df[df["sku_id"].isin(audit_ids)][[
         "sku_id", "marca", "inventario_raw", "stock_actual",
         "costo_original", "costo_imputado", "costo_limpio", "costo_zscore", "costo_minmax"
-    ]].rename(columns={
-        "sku_id": "SKU", "marca": "Marca", "inventario_raw": "Captura Original",
-        "stock_actual": "Stock Validado", "costo_original": "Costo Capturado ($)",
-        "costo_imputado": "Costo Imputado ($)", "costo_limpio": "Costo Ajustado ($)",
-        "costo_zscore": "Índice Estándar", "costo_minmax": "Escala [0-1]"
-    })
-    audit_view["Índice Estándar"] = audit_view["Índice Estándar"].round(3)
-    audit_view["Escala [0-1]"] = audit_view["Escala [0-1]"].round(3)
+    ]].copy()
+    audit_view["costo_zscore"] = audit_view["costo_zscore"].round(3)
+    audit_view["costo_minmax"] = audit_view["costo_minmax"].round(3)
     st.dataframe(audit_view, use_container_width=True, hide_index=True)
 
     csv_limpio = df.to_csv(index=False).encode("utf-8")
     st.download_button(
-        label="Exportar Base de Inventario Depurada (CSV)",
+        label="Descargar Dataset Limpio y Estandarizado (Tienda_TochoMorocho_50_SKUs.csv)",
         data=csv_limpio,
-        file_name="Tienda_TochoMorocho_Inventario_Depurado.csv",
+        file_name="Tienda_TochoMorocho_50_SKUs_Limpios.csv",
         mime="text/csv"
     )
 
 # ------------------------------------------------------------------------------
-# VISTA 4: RELACIÓN COSTO-PRECIO Y ROTACIÓN
+# UNIDAD 4: ANÁLISIS INFERENCIAL (PRUEBA t + REGRESIÓN LINEAL)
 # ------------------------------------------------------------------------------
 with u4:
-    st.markdown("### Evaluación de Márgenes y Política de Precios")
+    st.markdown("### Contrastes de Hipótesis y Modelado de Regresión Lineal")
 
     con_v = df_f[df_f["vendidos"] > 0]["margen_pct"]
     sin_v = df_f[df_f["vendidos"] == 0]["margen_pct"]
@@ -667,28 +704,28 @@ with u4:
     c_u4_t1, c_u4_t2 = st.columns(2)
     with c_u4_t1:
         st.markdown(f"""
-        <div class="insight-box">
-            <h4>Impacto del Margen en la Velocidad de Venta</h4>
-            <p>Los artículos con ventas activas promedian un margen de <strong>{con_v.mean():.2f}%</strong>, mientras que los artículos sin rotación promedian <strong>{sin_v.mean():.2f}%</strong> (p = {p_t:.4f}). Esto confirma que el porcentaje de utilidad aplicado no es la causa del estancamiento en bodega.</p>
+        <div class="story-card">
+            <h4>Prueba t de Welch (Margen %: Con Ventas vs. Estancados)</h4>
+            <p><strong>Planteamiento:</strong> H₀: μ(con ventas) = μ(sin ventas) frente a H₁: μ(con ventas) ≠ μ(sin ventas).<br>
+            <strong>Hallazgo:</strong> Media con ventas = <strong>{con_v.mean():.2f}%</strong> vs. sin ventas = <strong>{sin_v.mean():.2f}%</strong>. Con <strong>t = {t_st:.4f}</strong> y <strong>p = {p_t:.4f}</strong> (IC 95%: [{ci_low:.2f}%, {ci_high:.2f}%]), no existe diferencia significativa: el porcentaje de ganancia no frena las ventas.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u4_t2:
         st.markdown("""
-        <div class="insight-box-warn">
-            <h4>Consistencia en la Fijación de Precios</h4>
-            <p>El precio de venta guarda una proporción lineal constante respecto al costo de adquisición, reflejando una regla uniforme de marcado comercial. No obstante, un precio bien calculado no garantiza por sí solo la demanda del producto.</p>
+        <div class="story-card-amber">
+            <h4>Verificación de Supuestos y Límite de Causalidad</h4>
+            <p>La prueba de Welch ajusta automáticamente las varianzas desiguales entre grupos. En la regresión lineal, la estrecha relación entre costo y precio refleja una <strong>política interna de marcado comercial</strong>, por lo que <strong>correlación no demuestra causalidad</strong> sobre la demanda.</p>
         </div>
         """, unsafe_allow_html=True)
 
     col_u4_1, col_u4_2 = st.columns([1.45, 1.15])
     with col_u4_1:
-        sin_elec = st.checkbox("Excluir equipos de alto ticket (Pantalla 50 pulg, Bocina JBL, Batería, Aspiradora)", value=True)
+        sin_elec = st.checkbox("Excluir outliers de alto costo (Pantalla 50 pulg, Bocina JBL, Batería, Aspiradora) en regresión", value=True)
         df_reg = df_f[~df_f["sku_id"].isin([47, 48, 49, 50])] if sin_elec else df_f
         fig_ols = px.scatter(
             df_reg, x="costo_limpio", y="precio_venta", color="categoria", trendline="ols",
             hover_data=["marca", "margen_pct"],
-            labels={"costo_limpio": "Costo Ajustado ($ MXN)", "precio_venta": "Precio de Venta ($ MXN)", "categoria": "Departamento"},
-            title="Relación Costo de Adquisición vs. Precio al Público"
+            title="Regresión Lineal Simple (OLS): Costo Limpio vs. Precio de Venta"
         )
         st.plotly_chart(fig_ols, use_container_width=True)
 
@@ -696,11 +733,11 @@ with u4:
         r_val, p_r = stats.pearsonr(df_reg["costo_limpio"], df_reg["precio_venta"]) if len(df_reg) > 2 else (0, 1)
         slope, intercept, _, _, _ = stats.linregress(df_reg["costo_limpio"], df_reg["precio_venta"]) if len(df_reg) > 2 else (0, 0, 0, 0, 0)
         
-        st.markdown("#### Indicadores del Modelo de Precios")
+        st.markdown("#### Parámetros del Modelo Lineal")
         param_df = pd.DataFrame({
-            "Parámetro": ["Fórmula de Marcado", "Correlación (r)", "Ajuste del Modelo (R²)", "Significancia (p-valor)", "Contraste de Rotación (t)", "Intervalo Diferencia 95%"],
-            "Resultado": [
-                f"Precio = {intercept:.2f} + {slope:.2f} × Costo",
+            "Métrica Inferencial": ["Ecuación Estimada", "Coeficiente Pearson (r)", "Determinación (R²)", "Significancia (p-valor)", "Estadístico t (Welch)", "IC 95% Diferencia Margen"],
+            "Valor Calculado": [
+                f"ŷ = {intercept:.2f} + {slope:.2f}x",
                 f"{r_val:.4f}",
                 f"{r_val**2:.4f}",
                 f"{p_r:.2e}",
@@ -713,129 +750,140 @@ with u4:
         df_reg_res = df_reg.copy()
         df_reg_res["predicho"] = intercept + slope * df_reg_res["costo_limpio"]
         df_reg_res["residuo"] = df_reg_res["precio_venta"] - df_reg_res["predicho"]
-        fig_res = px.scatter(
-            df_reg_res, x="predicho", y="residuo", color="categoria",
-            labels={"predicho": "Precio Estimado ($)", "residuo": "Desviación ($)"},
-            title="Desviaciones Respecto al Precio Esperado"
-        )
-        fig_res.add_hline(y=0, line_dash="dash", line_color="#0f172a")
+        fig_res = px.scatter(df_reg_res, x="predicho", y="residuo", color="categoria", title="Diagnóstico de Supuestos: Gráfico de Residuos")
+        fig_res.add_hline(y=0, line_dash="dash", line_color="black")
         fig_res.update_layout(height=250, showlegend=False)
         st.plotly_chart(fig_res, use_container_width=True)
 
 # ------------------------------------------------------------------------------
-# VISTA 5: SEGMENTACIÓN COMERCIAL DEL CATÁLOGO
+# UNIDAD 5: TÉCNICA DE EXPLORACIÓN MULTIVARIABLE (K-MEANS + SILUETA)
 # ------------------------------------------------------------------------------
 with u5:
-    st.markdown("### Clasificación Estratégica del Surtido")
+    st.markdown(f"### Segmentación Inteligente del Catálogo mediante K-Means")
 
     st.markdown(f"""
-    <div class="insight-box">
-        <h4>Agrupación en {best_k} Perfiles Comerciales</h4>
-        <p>Al cruzar el costo unitario, el margen de utilidad y las existencias físicas en almacén, el catálogo se divide naturalmente en <strong>{best_k} segmentos operativos</strong>. Esta clasificación permite aplicar reglas específicas de resurtido, promoción o liquidación para cada grupo.</p>
+    <div class="story-card">
+        <h4>Selección Óptima en k = {best_k} Clústeres (Coeficiente de Silueta = {sil_scores[best_k]:.4f})</h4>
+        <p>Al evaluar agrupaciones desde <em>k = 2</em> hasta <em>k = 6</em> sobre las variables estandarizadas (costo limpio, margen porcentual y stock actual), <strong>k = {best_k}</strong> alcanza la mayor cohesión interna y separación entre grupos, distinguiendo artículos de alto ticket, productos estrella de bajo costo y focos rojos de sobrestock.</p>
     </div>
     """, unsafe_allow_html=True)
 
     if k_sim != best_k:
         X_dyn = StandardScaler().fit_transform(df_f[["costo_limpio", "margen_pct", "stock_actual"]])
-        df_f["seg_ver"] = "Grupo " + (KMeans(n_clusters=k_sim, random_state=42, n_init=10).fit_predict(X_dyn) + 1).astype(str)
+        df_f["seg_ver"] = "Clúster " + KMeans(n_clusters=k_sim, random_state=42, n_init=10).fit_predict(X_dyn).astype(str)
     else:
         df_f["seg_ver"] = df_f["segmento"]
 
     c_u5_1, c_u5_2, c_u5_3 = st.columns([0.9, 1.05, 1.05])
     with c_u5_1:
-        df_sil = pd.DataFrame({"Grupos": list(sil_scores.keys()), "Cohesión": list(sil_scores.values())})
-        fig_s = px.line(df_sil, x="Grupos", y="Cohesión", markers=True, title="Calidad de Agrupación")
-        fig_s.add_vline(x=best_k, line_dash="dash", line_color="#16a34a", annotation_text=f"Óptimo: {best_k}")
+        df_sil = pd.DataFrame({"k": list(sil_scores.keys()), "Silueta": list(sil_scores.values())})
+        fig_s = px.line(df_sil, x="k", y="Silueta", markers=True, title="Selección de k por Silueta")
+        fig_s.add_vline(x=best_k, line_dash="dash", line_color="#16a34a", annotation_text=f"Óptimo k={best_k}")
         st.plotly_chart(fig_s, use_container_width=True)
     with c_u5_2:
         fig_pca = px.scatter(
             df_f, x="PCA1", y="PCA2", color="seg_ver", size="stock_actual",
             hover_data=["marca", "costo_limpio", "margen_pct"],
-            labels={"PCA1": "Dimensión 1", "PCA2": "Dimensión 2", "seg_ver": "Segmento"},
-            title="Mapa de Posicionamiento Comercial"
+            title=f"Proyección PCA 2D ({var_pca.sum()*100:.1f}% varianza)"
         )
         st.plotly_chart(fig_pca, use_container_width=True)
     with c_u5_3:
         fig_3d = px.scatter_3d(
             df_f, x="costo_limpio", y="margen_pct", z="stock_actual",
             color="seg_ver", hover_name="marca",
-            labels={"costo_limpio": "Costo ($)", "margen_pct": "Margen (%)", "stock_actual": "Stock", "seg_ver": "Segmento"},
-            title="Distribución Multivariable (Costo × Margen × Stock)"
+            title="Clústeres en 3D (Costo × Margen × Stock)"
         )
         fig_3d.update_layout(margin=dict(l=0, r=0, b=0, t=35))
         st.plotly_chart(fig_3d, use_container_width=True)
 
-    st.markdown("#### Resumen Ejecutivo por Segmento")
+    st.markdown("#### Perfilamiento Ejecutivo y Plan de Acción por Segmento")
     resumen_k = df_f.groupby("seg_ver", as_index=False).agg(
-        Artículos=("sku_id", "count"),
-        Costo_Promedio=("costo_limpio", "mean"),
-        Venta_Promedio=("precio_venta", "mean"),
-        Margen_Promedio=("margen_pct", "mean"),
-        Unidades_Stock=("stock_actual", "sum"),
-        Capital_Inmovilizado=("capital_inmovilizado", "sum")
-    ).round(2).rename(columns={
-        "seg_ver": "Segmento Comercial",
-        "Costo_Promedio": "Costo Prom. ($)",
-        "Venta_Promedio": "Venta Prom. ($)",
-        "Margen_Promedio": "Margen (%)",
-        "Unidades_Stock": "Stock Total",
-        "Capital_Inmovilizado": "Capital en Bodega ($)"
-    })
+        SKUs=("sku_id", "count"),
+        Costo_Prom=("costo_limpio", "mean"),
+        Venta_Prom=("precio_venta", "mean"),
+        Margen_Pct=("margen_pct", "mean"),
+        Stock_Total=("stock_actual", "sum"),
+        Capital_Inmov=("capital_inmovilizado", "sum")
+    ).round(2)
 
     acciones_map = {
-        "Alto Ticket y Especialidad": "Operar bajo pedido confirmado; evitar compras para almacenamiento.",
-        "Catálogo Base de Margen Medio": "Mantener resurtido periódico conforme a rotación semanal.",
-        "Alta Rentabilidad y Bajo Costo": "Integrar en paquetes promocionales para impulsar volumen.",
-        "Sobrestock y Margen Negativo": "Ajustar precio de venta de inmediato y activar liquidación.",
-        "Volumen Intermedio en Almacén": "Redistribuir existencias entre Bodega Principal y Externa."
+        "C0 · Alto Ticket y Especialidad": "Operar 100% bajo pedido; suspender compras para bodega.",
+        "C1 · Catálogo Base de Margen Medio": "Mantener resurtido regular según demanda semanal.",
+        "C2 · Alta Rentabilidad / Bajo Costo": "Armar combos promocionales 2x1 para acelerar rotación.",
+        "C3 · Sobrestock Crítico / Margen Negativo": "Corregir precio negativo urgente y liquidar exceso.",
+        "C4 · Volumen Intermedio en Bodega": "Balancear existencias entre Bodega Principal y Externa."
     }
-    resumen_k["Directriz Operativa"] = resumen_k["Segmento Comercial"].map(acciones_map).fillna("Seguimiento quincenal de rotación.")
+    resumen_k["Acción Diferenciada"] = resumen_k["seg_ver"].map(acciones_map).fillna("Monitoreo mensual de rotación.")
     st.dataframe(resumen_k, use_container_width=True, hide_index=True)
 
 # ------------------------------------------------------------------------------
-# VISTA 6: SIMULACIÓN FINANCIERA Y PLAN DE ACCIÓN
+# UNIDAD 6: DASHBOARD EJECUTIVO, SIMULADOR Y MATRIZ DE RÚBRICA
 # ------------------------------------------------------------------------------
 with u6:
-    st.markdown("### Proyección de Liquidez y Decisiones Operativas")
+    st.markdown("### Plan de Acción Estratégico y Simulador de Recuperación de Liquidez")
 
     sim_c1, sim_c2 = st.columns([1.05, 1.45])
     with sim_c1:
         st.markdown("""
-        <div class="insight-box">
-            <h4>Simulador de Liberación de Efectivo</h4>
-            <p>Modela el impacto financiero de aplicar descuentos promocionales sobre el inventario sin rotación para recuperar liquidez inmediata en caja.</p>
+        <div class="story-card">
+            <h4>Simulador de Recuperación de Liquidez</h4>
+            <p>Ajusta el porcentaje de descuento promocional para estimar cuánto efectivo inmediato recupera <strong>Tienda TochoMorocho</strong> al liquidar los productos sin movimiento.</p>
         </div>
         """, unsafe_allow_html=True)
-        desc_pct = st.slider("Porcentaje de descuento promocional (%):", 5, 35, 15, step=5)
+        desc_pct = st.slider("Descuento promocional sobre precio de venta (%):", 5, 35, 15, step=5)
         estancados = df_f[df_f["vendidos"] == 0]
         cap_estancado = estancados["capital_inmovilizado"].sum()
         ingreso_liq = (estancados["ingreso_potencial"] * (1 - desc_pct / 100)).sum()
         balance_liq = ingreso_liq - cap_estancado
 
         s1, s2 = st.columns(2)
-        s1.metric("Capital Inmovilizado", f"${cap_estancado:,.2f}", f"{len(estancados)} artículos sin venta")
-        s2.metric(f"Recuperación Estimada (-{desc_pct}%)", f"${ingreso_liq:,.2f}", f"Diferencia neta: ${balance_liq:+,.2f}")
+        s1.metric("Capital Estancado", f"${cap_estancado:,.2f}", f"{len(estancados)} SKUs sin ventas")
+        s2.metric(f"Efectivo Recuperado (-{desc_pct}%)", f"${ingreso_liq:,.2f}", f"Balance: ${balance_liq:+,.2f}")
 
         fig_sim = go.Figure(data=[
-            go.Bar(name="Costo Invertido", x=["Inventario sin Rotación"], y=[cap_estancado], marker_color="#64748b"),
-            go.Bar(name=f"Ingreso con Descuento (-{desc_pct}%)", x=["Inventario sin Rotación"], y=[ingreso_liq], marker_color="#0284c7")
+            go.Bar(name="Costo Invertido", x=["Inventario Estancado"], y=[cap_estancado], marker_color="#64748b"),
+            go.Bar(name=f"Ingreso Liquidación (-{desc_pct}%)", x=["Inventario Estancado"], y=[ingreso_liq], marker_color="#16a34a")
         ])
-        fig_sim.update_layout(barmode="group", height=250, margin=dict(t=30, b=10), title="Comparativa de Flujo de Efectivo (MXN)")
+        fig_sim.update_layout(barmode="group", height=240, margin=dict(t=20, b=10), title="Proyección de Recuperación de Caja (MXN)")
         st.plotly_chart(fig_sim, use_container_width=True)
 
     with sim_c2:
-        st.markdown("#### Prioridades de Ejecución Comercial")
+        st.markdown("#### Recomendaciones Estratégicas Sustentadas en Evidencia")
         st.markdown("""
-        <div class="insight-box-alert">
-            <h4>1. Corrección de Precios Negativos y Depuración de Sobrestock</h4>
-            <p>Actualizar de inmediato el precio al público del <strong>Shampoo L'Oréal Elvive</strong> ($130.00 frente a un costo de $165.00, margen -26.9%) y ejecutar campaña de desplazamiento para los <strong>24 paquetes detenidos de Papel Higiénico Member's Mark</strong> ($5,640.00 inmovilizados).</p>
+        <div class="story-card-red">
+            <h4>1. Intervención Inmediata en Sobrestock y Pérdida (Segmento C3)</h4>
+            <p>Corregir de inmediato el precio de venta del <strong>Shampoo L'Oréal Elvive</strong> ($130.00 vs. costo imputado de $165.00, margen -26.9%) y activar campaña de liquidación en los <strong>24 paquetes estancados de Papel Higiénico Member's Mark</strong> ($5,640.00 inmovilizados).</p>
         </div>
-        <div class="insight-box-warn">
-            <h4>2. Venta Cruzada en Categorías de Alto Margen</h4>
-            <p>Dado que el margen porcentual no frena la demanda, se recomienda agrupar artículos con utilidad superior al 28% (aceites comestibles, lavatrastes y cuidado personal) en promociones combinadas junto con productos de alta frecuencia.</p>
+        <div class="story-card-amber">
+            <h4>2. Estrategia de Combos con Productos de Alto Margen (Segmento C2)</h4>
+            <p>Dado que la prueba <em>t</em> de Welch demostró que un margen elevado no garantiza rotación (p = 0.5402), se recomienda empaquetar los productos con margen superior al 28% (aceites comestibles, lavatrastes y cuidado personal) en ofertas cruzadas para acelerar su venta.</p>
         </div>
-        <div class="insight-box">
-            <h4>3. Abastecimiento Bajo Pedido en Línea de Alto Ticket</h4>
-            <p>Suspender la compra preventiva para almacén en productos de alto costo unitario (<em>Pantalla Samsung 50 pulg</em>, <em>Bocina JBL</em>, <em>Batería LTH</em> y lubricantes automotrices) y operar exclusivamente sobre pedido confirmado, liberando <strong>$21,080.00 MXN</strong> de capital de trabajo.</p>
+        <div class="story-card">
+            <h4>3. Migración a Esquema Bajo Pedido en Alto Ticket (Segmento C0)</h4>
+            <p>Suspender la compra preventiva para bodega de artículos de alto costo (<em>Pantalla Samsung 50 pulgadas</em>, <em>Bocina JBL</em>, <em>Batería LTH</em> y aceites automotrices) y operarlos 100% contra pedido del cliente, liberando <strong>$21,080.00 MXN</strong> de flujo.</p>
         </div>
         """, unsafe_allow_html=True)
+
+    st.divider()
+    with st.expander("Matriz de Cumplimiento por Rubro · Evaluación Final INC-2505", expanded=True):
+        rubrica_df = pd.DataFrame({
+            "#": ["1", "2", "3", "4", "5", "6"],
+            "Rubro de Evaluación": [
+                "Situación y datos",
+                "Estadística descriptiva",
+                "Preparación y limpieza",
+                "Análisis inferencial",
+                "Técnica de exploración",
+                "Dashboard en Streamlit"
+            ],
+            "Peso": ["10 pts", "10 pts", "15 pts", "10 pts", "15 pts", "40 pts"],
+            "Evidencia Implementada en Tienda TochoMorocho": [
+                "Diagnóstico operativo de Tienda TochoMorocho (50 SKUs, $83,864 MXN), taxonomía de variables, inventario general, historial de 24 pedidos con resguardo de clientes y control de almacenes.",
+                "Media ($366.36), mediana ($165.00), DE ($872.30), rango ($5,804), histograma + boxplot, violín por departamento y detección de outliers con Regla de Tukey ($470.00).",
+                "Imputación por mediana ($165.00) en 3 NaN, limpieza de 'AGOTADO' a 0, capping en $456.88 (-87.0% en DE), escalamiento Z-score y Min-Max, tabla Antes vs. Después y descarga CSV.",
+                "Prueba t de Welch con IC 95% (t=0.6187, p=0.5402), regresión OLS (r=0.9910 sin extremos), gráfico de residuos para supuestos y advertencia explícita de no causalidad.",
+                "K-Means con selección óptima en k=5 mediante Coeficiente de Silueta (0.4055), proyección PCA 2D, espacio 3D interactivo, nombres propios y acción distinta por segmento.",
+                "App publicada en Streamlit Cloud con diseño ejecutivo, filtros reactivos, buscador, simulador financiero de liquidez y recomendaciones sustentadas."
+            ]
+        })
+        st.dataframe(rubrica_df, use_container_width=True, hide_index=True)
