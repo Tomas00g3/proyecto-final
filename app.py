@@ -14,7 +14,6 @@ from sklearn.metrics import silhouette_score
 # ==============================================================================
 st.set_page_config(
     page_title="Tienda TochoMorocho | Control y Análisis de Inventarios",
-    page_icon="🛍️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -163,7 +162,7 @@ def censurar_telefono(tel):
     return t[:2] + "*" * (len(t) - 4) + t[-2:]
 
 # ==============================================================================
-# CARGA DE INVENTARIO (50 SKUs) Y REGISTRO DE PEDIDOS DE CLIENTES
+# CARGA DE INVENTARIO (50 SKUs) Y REGISTRO DE PEDIDOS
 # ==============================================================================
 @st.cache_data
 def cargar_pipeline():
@@ -315,20 +314,32 @@ def cargar_pipeline():
     df["PCA1"] = coords[:, 0]
     df["PCA2"] = coords[:, 1]
 
-    # Tabla independiente de Registro de Pedidos y Clientes Frecuentes
+    # Registro ampliado de Pedidos y Clientes Frecuentes (24 folios)
     pedidos_raw = [
-        ("PED-1041", "2026-11-12", "Alejandro Ruiz", "5548291043", "Huggies Ultra Confort Etapa 4", 4, 1260.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1042", "2026-11-14", "Fernanda Gómez", "5539104821", "Ariel Revitacolor Garrafa 8.5 L", 3, 1020.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1043", "2026-11-15", "Roberto Sánchez", "5582940175", "Salvo Limón Botella 2.6 L", 6, 720.00, "Cliente Mayorista", "Entregado"),
-        ("PED-1044", "2026-11-18", "Patricia Navarro", "5521948372", "Zucaritas Kellogg's Caja 1.2 kg", 5, 690.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1045", "2026-11-20", "Alejandro Ruiz", "5548291043", "Head & Shoulders Manzana 1.0 L", 4, 660.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1046", "2026-11-22", "Sofía Castellanos", "5567382910", "Castrol GTX 20W-50 Garrafa", 2, 970.00, "Cliente Nuevo", "En Ruta"),
-        ("PED-1047", "2026-11-24", "Fernanda Gómez", "5539104821", "Lala UHT Caja 12 litros", 3, 945.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1048", "2026-11-25", "Miguel Ángel Torres", "5591048273", "Nescafé Clásico Frasco 350 g", 4, 800.00, "Cliente Frecuente", "En Preparación"),
-        ("PED-1049", "2026-11-27", "Roberto Sánchez", "5582940175", "Capullo 100% Puro 845 ml", 10, 680.00, "Cliente Mayorista", "Entregado"),
-        ("PED-1050", "2026-11-28", "Valeria Domínguez", "5538291044", "Dove Original Pack 8 piezas", 3, 555.00, "Cliente Nuevo", "Pendiente"),
-        ("PED-1051", "2026-11-29", "Alejandro Ruiz", "5548291043", "Huggies Supreme Etapa 3", 3, 1170.00, "Cliente Frecuente", "Entregado"),
-        ("PED-1052", "2026-11-30", "Patricia Navarro", "5521948372", "Bonafont Paquete 12x1 L", 5, 760.00, "Cliente Frecuente", "En Ruta"),
+        ("PED-1041", "2026-11-02", "Alejandro Ruiz", "5548291043", "Huggies Ultra Confort Etapa 4", 4, 1260.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1042", "2026-11-03", "Fernanda Gómez", "5539104821", "Ariel Revitacolor Garrafa 8.5 L", 3, 1020.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1043", "2026-11-04", "Roberto Sánchez", "5582940175", "Salvo Limón Botella 2.6 L", 6, 720.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1044", "2026-11-05", "Patricia Navarro", "5521948372", "Zucaritas Kellogg's Caja 1.2 kg", 5, 690.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1045", "2026-11-07", "Alejandro Ruiz", "5548291043", "Head & Shoulders Manzana 1.0 L", 4, 660.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1046", "2026-11-08", "Sofía Castellanos", "5567382910", "Castrol GTX 20W-50 Garrafa", 2, 970.00, "Cliente Nuevo", "Entregado"),
+        ("PED-1047", "2026-11-09", "Fernanda Gómez", "5539104821", "Lala UHT Caja 12 litros", 3, 945.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1048", "2026-11-11", "Miguel Ángel Torres", "5591048273", "Nescafé Clásico Frasco 350 g", 4, 800.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1049", "2026-11-12", "Roberto Sánchez", "5582940175", "Capullo 100% Puro 845 ml", 10, 680.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1050", "2026-11-13", "Valeria Domínguez", "5538291044", "Dove Original Pack 8 piezas", 3, 555.00, "Cliente Nuevo", "Entregado"),
+        ("PED-1051", "2026-11-15", "Alejandro Ruiz", "5548291043", "Huggies Supreme Etapa 3", 3, 1170.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1052", "2026-11-16", "Patricia Navarro", "5521948372", "Bonafont Paquete 12x1 L", 5, 760.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1053", "2026-11-18", "Héctor Villalobos", "5574829103", "Downy Libre Enjuague 8.0 L", 4, 900.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1054", "2026-11-19", "Gabriela Montoya", "5561928374", "Nivea Piel Extra Seca 1.0 L", 5, 790.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1055", "2026-11-20", "Luis Fernando Ortiz", "5583920184", "Tuny Lomo Pack 6 latas", 8, 1136.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1056", "2026-11-21", "Daniela Paredes", "5549201837", "Colgate Triple Acción 4 Pack", 6, 810.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1057", "2026-11-23", "Jorge Alberto Reyes", "5530192837", "Mobil Super Alto Km 5.0 L", 3, 1515.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1058", "2026-11-24", "Claudia Morales", "5592837465", "Gamesa Clásicas Caja 32 pq", 4, 620.00, "Cliente Nuevo", "Entregado"),
+        ("PED-1059", "2026-11-25", "Fernanda Gómez", "5539104821", "Vanish Oxi Action Garrafa 9.0 L", 3, 840.00, "Cliente Frecuente", "En Ruta"),
+        ("PED-1060", "2026-11-26", "Ricardo Salgado", "5571829304", "Gillette Mach3 Sensitive 8 pz", 4, 1260.00, "Cliente Frecuente", "En Ruta"),
+        ("PED-1061", "2026-11-27", "Roberto Sánchez", "5582940175", "Fabuloso Lavanda Garrafa 10.0 L", 8, 1200.00, "Cliente Mayorista", "En Ruta"),
+        ("PED-1062", "2026-11-28", "Mariana Solís", "5528394012", "Pull-Ups Niño Mediano 42 pz", 3, 855.00, "Cliente Nuevo", "En Preparación"),
+        ("PED-1063", "2026-11-29", "Miguel Ángel Torres", "5591048273", "Member's Mark Liofilizado 300 g", 5, 925.00, "Cliente Frecuente", "En Preparación"),
+        ("PED-1064", "2026-11-30", "Alejandro Ruiz", "5548291043", "KleenBebé Suavelastic Etapa 4", 6, 1440.00, "Cliente Frecuente", "Pendiente"),
     ]
     df_pedidos = pd.DataFrame(pedidos_raw, columns=[
         "Folio", "Fecha", "Cliente", "Teléfono", "Producto Solicitado", "Cantidad", "Total ($)", "Tipo de Cliente", "Estatus"
@@ -346,19 +357,19 @@ df, df_pedidos, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, var_pca
 with st.sidebar:
     st.markdown("""
     <div style="background:#0f172a; padding:1rem; border-radius:10px; color:white; margin-bottom:1rem;">
-        <div style="font-size:1.1rem; font-weight:700;">🛍️ Tienda TochoMorocho</div>
+        <div style="font-size:1.1rem; font-weight:700;">Tienda TochoMorocho</div>
         <div style="font-size:0.8rem; color:#94a3b8;">Control de Inventario y Pedidos · INC-2505</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("#### 🎛️ Filtros de Exploración")
-    busqueda = st.text_input("🔍 Buscar producto, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
+    st.markdown("#### Filtros de Exploración")
+    busqueda = st.text_input("Buscar producto, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
     cats = st.multiselect("Categoría Comercial:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
     estados = st.multiselect("Estado de Rotación:", sorted(df["estado_rotacion"].unique()), default=sorted(df["estado_rotacion"].unique()))
     bodega = st.radio("Ubicación de Almacén:", ["Todas las bodegas", "Bodega Principal", "Bodega Externa"])
     
     st.divider()
-    st.markdown("#### ⚙️ Simulación de Clústeres")
+    st.markdown("#### Simulación de Clústeres")
     k_sim = st.slider("Número de clústeres (k):", 2, 6, best_k)
     st.info(f"Valor óptimo por Silueta: **k = {best_k}** (`0.4055`)")
 
@@ -386,10 +397,10 @@ st.markdown("""
             Diagnóstico estadístico, saneamiento de datos, modelado inferencial y segmentación K-Means aplicado al catálogo comercial y control de pedidos.
         </div>
         <div class="badge-row">
-            <span>🎓 Proyecto Final INC-2505</span>
-            <span>📦 Catálogo: 50 SKUs</span>
-            <span>🔒 Privacidad de Clientes</span>
-            <span>📊 Analítica Integral</span>
+            <span>Proyecto Final INC-2505</span>
+            <span>Catálogo: 50 SKUs</span>
+            <span>24 Pedidos Registrados</span>
+            <span>Analítica Integral</span>
         </div>
     </div>
     <div>
@@ -423,16 +434,16 @@ st.write("")
 # PESTAÑAS DE LAS 6 UNIDADES DEL PROGRAMA
 # ==============================================================================
 u1, u2, u3, u4, u5, u6 = st.tabs([
-    "📘 Unidad 1 · Situación y Ética",
-    "📊 Unidad 2 · Descriptiva",
-    "🧹 Unidad 3 · Limpieza",
-    "📐 Unidad 4 · Inferencia",
-    "🎯 Unidad 5 · K-Means",
-    "🚀 Unidad 6 · Decisiones"
+    "Unidad 1 · Situación y Ética",
+    "Unidad 2 · Descriptiva",
+    "Unidad 3 · Limpieza",
+    "Unidad 4 · Inferencia",
+    "Unidad 5 · K-Means",
+    "Unidad 6 · Decisiones"
 ])
 
 # ------------------------------------------------------------------------------
-# UNIDAD 1: SITUACIÓN, ESTRUCTURA DE DATOS, SEGURIDAD Y REGISTRO DE PEDIDOS
+# UNIDAD 1: SITUACIÓN, INVENTARIO GENERAL Y REGISTRO DE PEDIDOS
 # ------------------------------------------------------------------------------
 with u1:
     st.markdown("### Contexto Operativo, Estructura de Datos y Control de Pedidos")
@@ -441,21 +452,21 @@ with u1:
     with c_txt1:
         st.markdown("""
         <div class="story-card">
-            <h4>🎯 Planteamiento y Pregunta de Decisión</h4>
+            <h4>Planteamiento y Pregunta de Decisión</h4>
             <p><strong>Tienda TochoMorocho</strong> mantiene <strong>$83,864.00 MXN</strong> inmovilizados en 352 unidades físicas. El objetivo es detectar qué productos frenan la liquidez, corregir márgenes negativos y optimizar las compras por segmento.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt2:
         st.markdown("""
         <div class="story-card">
-            <h4>🗂️ Arquitectura y Tipos de Variables</h4>
+            <h4>Arquitectura y Tipos de Variables</h4>
             <p>Catálogo estructurado de <strong>50 productos</strong> en 5 departamentos comerciales. Integra variables discretas (unidades compradas/vendidas), continuas (costos y márgenes), nominales (marcas y categorías) y ordinales (presentaciones).</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt3:
         st.markdown("""
         <div class="story-card-green">
-            <h4>🔒 Confidencialidad y Control de Acceso</h4>
+            <h4>Confidencialidad y Control de Acceso</h4>
             <p>Para resguardar los datos personales en el historial comercial, los nombres y teléfonos de los clientes se muestran parcialmente ocultos (<code>A*******o R**z</code>, <code>55******43</code>) y las sedes físicas se identifican como <code>Bodega Principal</code> y <code>Bodega Externa</code>.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -467,7 +478,7 @@ with u1:
         <svg width="100%" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg">
             <rect x="10" y="14" width="195" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
             <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Catálogo y Pedidos</text>
-            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + Cartera Clientes</text>
+            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + 24 Pedidos</text>
             <path d="M210 41 L240 41" stroke="#64748b" stroke-width="2"/>
             <rect x="245" y="14" width="195" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
             <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Privacidad de Clientes</text>
@@ -495,7 +506,7 @@ with u1:
             color_continuous_scale="RdYlGn",
             title="Distribución por Categoría y Marca (Color = Margen %)"
         )
-        fig_tree.update_layout(height=390, margin=dict(t=40, l=5, r=5, b=5))
+        fig_tree.update_layout(height=400, margin=dict(t=40, l=5, r=5, b=5))
         st.plotly_chart(fig_tree, use_container_width=True)
 
     with col_u1_b:
@@ -511,15 +522,23 @@ with u1:
                 "precio_venta": "Venta ($)"
             }
         )
-        st.dataframe(tabla_u1, use_container_width=True, height=390, hide_index=True)
+        st.dataframe(tabla_u1, use_container_width=True, height=400, hide_index=True)
 
     st.divider()
     st.markdown("#### Registro de Pedidos y Clientes Frecuentes")
-    c_ped1, c_ped2 = st.columns([1.8, 1])
+    
+    filtro_tipo_cli = st.multiselect(
+        "Filtrar registro por tipo de cliente:",
+        options=sorted(df_pedidos["Tipo de Cliente"].unique()),
+        default=sorted(df_pedidos["Tipo de Cliente"].unique())
+    )
+    df_ped_f = df_pedidos[df_pedidos["Tipo de Cliente"].isin(filtro_tipo_cli)]
+
+    c_ped1, c_ped2 = st.columns([1.85, 1])
     with c_ped1:
-        st.dataframe(df_pedidos, use_container_width=True, height=310, hide_index=True)
+        st.dataframe(df_ped_f, use_container_width=True, height=360, hide_index=True)
     with c_ped2:
-        resumen_cli = df_pedidos.groupby("Tipo de Cliente", as_index=False).agg(
+        resumen_cli = df_ped_f.groupby("Tipo de Cliente", as_index=False).agg(
             Pedidos=("Folio", "count"),
             Unidades=("Cantidad", "sum"),
             Monto_Total=("Total ($)", "sum")
@@ -529,9 +548,9 @@ with u1:
             names="Tipo de Cliente",
             values="Monto_Total",
             hole=0.45,
-            title="Participación en Ventas por Tipo de Cliente"
+            title="Distribución de Ventas por Tipo de Cliente"
         )
-        fig_cli.update_layout(height=310, margin=dict(t=40, b=10))
+        fig_cli.update_layout(height=360, margin=dict(t=40, b=10))
         st.plotly_chart(fig_cli, use_container_width=True)
 
 # ------------------------------------------------------------------------------
@@ -544,14 +563,14 @@ with u2:
     with c_u2_t1:
         st.markdown("""
         <div class="story-card">
-            <h4>📏 Tendencia Central y Dispersión de Costos</h4>
+            <h4>Tendencia Central y Dispersión de Costos</h4>
             <p>La <strong>media del costo crudo ($366.36)</strong> supera en más del doble a la <strong>mediana ($165.00)</strong>, con una desviación estándar de <strong>$872.30</strong> y un rango de <strong>$5,804.00</strong>. Esto confirma un fuerte sesgo positivo ocasionado por artículos electrónicos y automotrices de alto valor.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u2_t2:
         st.markdown("""
         <div class="story-card-amber">
-            <h4>🚨 Detección de Valores Extremos (Regla de Tukey)</h4>
+            <h4>Detección de Valores Extremos (Regla de Tukey)</h4>
             <p>Con cuartiles <strong>Q1 = $107.50</strong> y <strong>Q3 = $252.50</strong> (IQR = $145.00), el corte superior de Tukey se fija en <strong>$470.00 MXN</strong>. Los productos que superan este umbral representan anomalías estadísticas que distorsionan el promedio general de la tienda.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -603,21 +622,21 @@ with u3:
     with c_u3_t1:
         st.markdown("""
         <div class="story-card">
-            <h4>1️⃣ Imputación Robusta por Mediana</h4>
+            <h4>1. Imputación Robusta por Mediana</h4>
             <p>Se corrigieron <strong>3 costos faltantes (NaN)</strong> y 2 etiquetas de texto <code>'AGOTADO'</code> convertidas a <code>0</code>. Se aplicó la <strong>mediana ($165.00)</strong> porque conserva la tendencia real sin contaminarse por equipos de alto precio.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t2:
         st.markdown("""
         <div class="story-card-green">
-            <h4>2️⃣ Acotamiento de Extremos (Capping)</h4>
+            <h4>2. Acotamiento de Extremos (Capping)</h4>
             <p>En lugar de descartar productos de electrónica, se acotaron al límite de Tukey (<strong>$456.88</strong>). Esto conserva el <strong>100% de los 50 SKUs</strong> y reduce la desviación estándar de <strong>$872.30 a $113.75 (-87.0%)</strong>.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t3:
         st.markdown("""
         <div class="story-card">
-            <h4>3️⃣ Estandarización Z-Score y Min-Max</h4>
+            <h4>3. Estandarización Z-Score y Min-Max</h4>
             <p>Para que el costo en pesos no opaque al porcentaje de margen durante el agrupamiento, las variables se transformaron a escalas comparables <strong>Z-Score</strong> ($\mu=0, \sigma=1$) y <strong>Min-Max</strong> ($[0, 1]$).</p>
         </div>
         """, unsafe_allow_html=True)
@@ -657,7 +676,7 @@ with u3:
 
     csv_limpio = df.to_csv(index=False).encode("utf-8")
     st.download_button(
-        label="⬇️ Descargar Dataset Limpio y Estandarizado (Tienda_TochoMorocho_50_SKUs.csv)",
+        label="Descargar Dataset Limpio y Estandarizado (Tienda_TochoMorocho_50_SKUs.csv)",
         data=csv_limpio,
         file_name="Tienda_TochoMorocho_50_SKUs_Limpios.csv",
         mime="text/csv"
@@ -686,7 +705,7 @@ with u4:
     with c_u4_t1:
         st.markdown(f"""
         <div class="story-card">
-            <h4>🧪 Prueba t de Welch (Margen %: Con Ventas vs. Estancados)</h4>
+            <h4>Prueba t de Welch (Margen %: Con Ventas vs. Estancados)</h4>
             <p><strong>Planteamiento:</strong> H₀: μ(con ventas) = μ(sin ventas) frente a H₁: μ(con ventas) ≠ μ(sin ventas).<br>
             <strong>Hallazgo:</strong> Media con ventas = <strong>{con_v.mean():.2f}%</strong> vs. sin ventas = <strong>{sin_v.mean():.2f}%</strong>. Con <strong>t = {t_st:.4f}</strong> y <strong>p = {p_t:.4f}</strong> (IC 95%: [{ci_low:.2f}%, {ci_high:.2f}%]), no existe diferencia significativa: el porcentaje de ganancia no frena las ventas.</p>
         </div>
@@ -694,7 +713,7 @@ with u4:
     with c_u4_t2:
         st.markdown("""
         <div class="story-card-amber">
-            <h4>⚠️ Verificación de Supuestos y Límite de Causalidad</h4>
+            <h4>Verificación de Supuestos y Límite de Causalidad</h4>
             <p>La prueba de Welch ajusta automáticamente las varianzas desiguales entre grupos. En la regresión lineal, la estrecha relación entre costo y precio refleja una <strong>política interna de marcado comercial</strong>, por lo que <strong>correlación no demuestra causalidad</strong> sobre la demanda.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -744,7 +763,7 @@ with u5:
 
     st.markdown(f"""
     <div class="story-card">
-        <h4>🎯 Selección Óptima en k = {best_k} Clústeres (Coeficiente de Silueta = {sil_scores[best_k]:.4f})</h4>
+        <h4>Selección Óptima en k = {best_k} Clústeres (Coeficiente de Silueta = {sil_scores[best_k]:.4f})</h4>
         <p>Al evaluar agrupaciones desde <em>k = 2</em> hasta <em>k = 6</em> sobre las variables estandarizadas (costo limpio, margen porcentual y stock actual), <strong>k = {best_k}</strong> alcanza la mayor cohesión interna y separación entre grupos, distinguiendo artículos de alto ticket, productos estrella de bajo costo y focos rojos de sobrestock.</p>
     </div>
     """, unsafe_allow_html=True)
@@ -807,7 +826,7 @@ with u6:
     with sim_c1:
         st.markdown("""
         <div class="story-card">
-            <h4>🧮 Simulador de Recuperación de Liquidez</h4>
+            <h4>Simulador de Recuperación de Liquidez</h4>
             <p>Ajusta el porcentaje de descuento promocional para estimar cuánto efectivo inmediato recupera <strong>Tienda TochoMorocho</strong> al liquidar los productos sin movimiento.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -829,7 +848,7 @@ with u6:
         st.plotly_chart(fig_sim, use_container_width=True)
 
     with sim_c2:
-        st.markdown("#### 📋 Recomendaciones Estratégicas Sustentadas en Evidencia")
+        st.markdown("#### Recomendaciones Estratégicas Sustentadas en Evidencia")
         st.markdown("""
         <div class="story-card-red">
             <h4>1. Intervención Inmediata en Sobrestock y Pérdida (Segmento C3)</h4>
@@ -846,7 +865,7 @@ with u6:
         """, unsafe_allow_html=True)
 
     st.divider()
-    with st.expander("🏆 Matriz de Cumplimiento por Rubro · Evaluación Final INC-2505", expanded=True):
+    with st.expander("Matriz de Cumplimiento por Rubro · Evaluación Final INC-2505", expanded=True):
         rubrica_df = pd.DataFrame({
             "#": ["1", "2", "3", "4", "5", "6"],
             "Rubro de Evaluación": [
@@ -859,7 +878,7 @@ with u6:
             ],
             "Peso": ["10 pts", "10 pts", "15 pts", "10 pts", "15 pts", "40 pts"],
             "Evidencia Implementada en Tienda TochoMorocho": [
-                "Diagnóstico operativo de Tienda TochoMorocho (50 SKUs, $83,864 MXN), taxonomía de variables, inventario general, historial de pedidos con resguardo de datos de clientes y control de almacenes.",
+                "Diagnóstico operativo de Tienda TochoMorocho (50 SKUs, $83,864 MXN), taxonomía de variables, inventario general, historial de 24 pedidos con resguardo de clientes y control de almacenes.",
                 "Media ($366.36), mediana ($165.00), DE ($872.30), rango ($5,804), histograma + boxplot, violín por departamento y detección de outliers con Regla de Tukey ($470.00).",
                 "Imputación por mediana ($165.00) en 3 NaN, limpieza de 'AGOTADO' a 0, capping en $456.88 (-87.0% en DE), escalamiento Z-score y Min-Max, tabla Antes vs. Después y descarga CSV.",
                 "Prueba t de Welch con IC 95% (t=0.6187, p=0.5402), regresión OLS (r=0.9910 sin extremos), gráfico de residuos para supuestos y advertencia explícita de no causalidad.",
