@@ -204,9 +204,9 @@ with t1:
     c1, c2 = st.columns([1.15, 1.15])
     with c1:
         st.markdown("""
-        * **Pregunta de Decisión (1.1):** ¿Cómo optimizar el inventario de 50 productos de *Comercializadora Memito* para liberar los **$83,864.00 MXN** de capital inmovilizado en 352 unidades?
-        * **Tipos y Fuentes (1.2):** Dataset estructurado con 50 SKUs, combinando variables discretas (`comprados`, `vendidos`, `stock`), continuas (`costo`, `precio_venta`), nominales (`marca`, `categoría`) y ordinales (`presentacion`).
-        * **Seguridad y Censura Activa (1.3):** Los atributos personales del encargado y su teléfono **se mantienen visibles pero censurados mediante programación** (`G*******o F****s`, `55******43`), y las bodegas físicas se anonimizaron a `Bodega Principal` y `Bodega Externa`.
+- **Pregunta de Decisión (1.1):** ¿Cómo optimizar el inventario de 50 productos de *Comercializadora Memito* para liberar los **$83,864.00 MXN** de capital inmovilizado en 352 unidades?
+- **Tipos y Fuentes (1.2):** Dataset estructurado con 50 SKUs, combinando variables discretas (`comprados`, `vendidos`, `stock`), continuas (`costo`, `precio_venta`), nominales (`marca`, `categoría`) y ordinales (`presentacion`).
+- **Seguridad y Censura Activa (1.3):** Los atributos personales del encargado y su teléfono **se mantienen visibles pero censurados mediante programación** (`G*******o F****s`, `55******43`), y las bodegas físicas se anonimizaron a `Bodega Principal` y `Bodega Externa`.
         """)
     with c2:
         st.dataframe(
@@ -230,13 +230,13 @@ with t2:
         })
         fig_comp = px.bar(comp.melt(id_vars="Fase", var_name="Estadístico", value_name="MXN"), x="Estadístico", y="MXN", color="Fase", barmode="group", text_auto=".2f", title="U3: Impacto Antes vs. Después de Limpieza")
         st.plotly_chart(fig_comp, use_container_width=True)
-    st.info(f"**Justificación Técnica (U3):** Imputación por **mediana (${mediana_costo:.2f})** en 3 costos faltantes; **capping en ${l_sup_imp:.2f}** para contener la *Pantalla Samsung 50"* ($5,850), la *Bocina JBL* ($1,690) y la *Batería LTH* ($1,450); y escalamiento **Z-score** y **Min-Max** para K-Means.")
+    st.info(f"**Justificación Técnica (U3):** Imputación por **mediana (${mediana_costo:.2f})** en 3 costos faltantes; **capping en ${l_sup_imp:.2f}** para contener la *Pantalla Samsung 50 pulgadas* ($5,850), la *Bocina JBL* ($1,690) y la *Batería LTH* ($1,450); y escalamiento **Z-score** y **Min-Max** para K-Means.")
 
 with t3:
     st.subheader("Hallazgo: No existe diferencia estadísticamente significativa en margen según rotación")
     col_i1, col_i2 = st.columns([1.6, 1])
     with col_i1:
-        sin_elec = st.checkbox("Excluir outliers de alto costo (Pantalla 50\", Bocina JBL, Batería, Aspiradora) en regresión", value=True)
+        sin_elec = st.checkbox("Excluir outliers de alto costo (Pantalla 50 pulg, Bocina JBL, Batería, Aspiradora) en regresión", value=True)
         df_reg = df_f[~df_f["sku_id"].isin([47, 48, 49, 50])] if sin_elec else df_f
         fig_ols = px.scatter(df_reg, x="costo_limpio", y="precio_venta", color="categoria", trendline="ols", hover_data=["marca", "margen_pct"], title="U4: Regresión Lineal Simple (Costo Limpio vs. Precio Venta)")
         st.plotly_chart(fig_ols, use_container_width=True)
@@ -275,14 +275,14 @@ with t5:
     st.subheader("Recomendaciones Estratégicas Sustentadas (Unidad 6)")
     st.error("**1. Intervención Urgente en Sobrestock y Margen Negativo (C3):** Corregir el precio de venta del *Shampoo L'Oréal Elvive* ($130 vs. costo imputado $165) y liquidar mediante oferta los 24 paquetes estancados de *Papel Higiénico Member's Mark*.")
     st.warning("**2. Combos Promocionales en Productos de Alta Rentabilidad (C2):** Aprovechar el margen superior al 28% en aceites comestibles, lavatrastes y cuidado personal para armar paquetes ahorro y acelerar rotación.")
-    st.info("**3. Esquema Bajo Pedido en Alto Ticket (C0):** Migrar los artículos de alto costo (*Pantalla Samsung 50"*, *Bocina JBL*, *Batería LTH* y aceites automotrices) a compras contra pedido para liberar flujo de efectivo.")
+    st.info("**3. Esquema Bajo Pedido en Alto Ticket (C0):** Migrar los artículos de alto costo (*Pantalla Samsung 50 pulgadas*, *Bocina JBL*, *Batería LTH* y aceites automotrices) a compras contra pedido para liberar flujo de efectivo.")
 
     with st.expander("Matriz de Cumplimiento por Rubro (Rúbrica INC-2505)"):
         st.markdown("""
-        * **R1 · Situación, Seguridad y Ética (U1):** Catálogo estructurado de 50 SKUs ($83,864.00 MXN en 352 unidades) con enmascaramiento activo de responsables (`G*******o F****s`) y teléfonos (`55******43`), más anonimización de bodegas.
-        * **R2 · Descriptiva y Tukey (U2):** Media cruda $366.36 vs. mediana $165.00; detección de *outliers* sobre límite superior de Tukey ($470.00).
-        * **R3 · Preparación y Limpieza (U3):** Imputación por mediana ($165.00), limpieza de `'AGOTADO'` a `0`, *capping* en $456.88 (reducción de 87.0% en DE) y escalamiento *Z-score* / *Min-Max*.
-        * **R4 · Inferencia Estadística (U4):** Prueba *t* de Welch ($t=0.6187, p=0.5402$) demuestra independencia entre margen y rotación; regresión lineal ($r=0.9910$ sin extremos) y advertencia de no causalidad.
-        * **R5 · K-Means y Silueta (U5):** Selección óptima en **$k=5$ (`Silueta = 0.4055`)**, proyección PCA 2D y estrategia diferenciada para cada uno de los 5 clústeres.
-        * **R6 · Dashboard y Storytelling (U6):** Aplicación publicada en Streamlit Cloud con caché de datos, filtros reactivos y decisiones sustentadas en evidencia.
+- **R1 · Situación, Seguridad y Ética (U1):** Catálogo estructurado de 50 SKUs ($83,864.00 MXN en 352 unidades) con enmascaramiento activo de responsables (`G*******o F****s`) y teléfonos (`55******43`), más anonimización de bodegas.
+- **R2 · Descriptiva y Tukey (U2):** Media cruda $366.36 vs. mediana $165.00; detección de *outliers* sobre límite superior de Tukey ($470.00).
+- **R3 · Preparación y Limpieza (U3):** Imputación por mediana ($165.00), limpieza de `'AGOTADO'` a `0`, *capping* en $456.88 (reducción de 87.0% en DE) y escalamiento *Z-score* / *Min-Max*.
+- **R4 · Inferencia Estadística (U4):** Prueba *t* de Welch ($t=0.6187, p=0.5402$) demuestra independencia entre margen y rotación; regresión lineal ($r=0.9910$ sin extremos) y advertencia de no causalidad.
+- **R5 · K-Means y Silueta (U5):** Selección óptima en **$k=5$ (`Silueta = 0.4055`)**, proyección PCA 2D y estrategia diferenciada para cada uno de los 5 clústeres.
+- **R6 · Dashboard y Storytelling (U6):** Aplicación publicada en Streamlit Cloud con caché de datos, filtros reactivos y decisiones sustentadas en evidencia.
         """)
