@@ -10,7 +10,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==============================================================================
-# CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
+# CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES (DARK EXECUTIVE & GLASSMORPHISM)
 # ==============================================================================
 st.set_page_config(
     page_title="Tienda TochoMorocho | Portal Comercial y Control de Inventarios",
@@ -20,132 +20,227 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .block-container {
-        padding-top: 1.2rem;
-        padding-bottom: 2.5rem;
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    html, body, [class*="css"] {
+        font-family: 'Inter', sans-serif;
     }
+    .block-container {
+        padding-top: 1.3rem;
+        padding-bottom: 3rem;
+        max-width: 1440px;
+    }
+
+    /* BANNER PRINCIPAL DE ALTO IMPACTO */
     .hero-card {
-        background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
-        padding: 1.7rem 2.1rem;
-        border-radius: 16px;
-        color: #ffffff;
-        margin-bottom: 1.4rem;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.20);
+        background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.25), transparent 45%),
+                    linear-gradient(135deg, #090d16 0%, #111827 50%, #0f294a 100%);
+        border: 1px solid rgba(56, 189, 248, 0.30);
+        padding: 1.9rem 2.3rem;
+        border-radius: 18px;
+        color: #f8fafc;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
+    .hero-eyebrow {
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #38bdf8;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+    }
     .hero-title {
-        font-size: 1.8rem;
+        font-size: 1.95rem;
         font-weight: 800;
-        margin: 0 0 0.35rem 0;
-        letter-spacing: -0.02em;
+        margin: 0 0 0.45rem 0;
+        letter-spacing: -0.025em;
+        background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
     .hero-subtitle {
         font-size: 0.96rem;
-        color: #e0f2fe;
-        margin: 0 0 0.85rem 0;
-        line-height: 1.45;
+        color: #cbd5e1;
+        margin: 0 0 1rem 0;
+        line-height: 1.5;
+        max-width: 780px;
     }
     .badge-row span {
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        padding: 0.26rem 0.72rem;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #e0f2fe;
+        padding: 0.3rem 0.85rem;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 600;
-        margin-right: 0.45rem;
+        margin-right: 0.5rem;
         display: inline-block;
     }
-    div[data-testid="stMetric"] {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 4px solid #1d4ed8;
-        padding: 0.9rem 1.1rem;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+
+    /* TARJETAS KPI PERSONALIZADAS (SIN RECORTES Y CON ALTO CONTRASTE) */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.95rem;
+        margin-bottom: 1.3rem;
     }
+    @media (max-width: 1150px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+        background: linear-gradient(160deg, #111827 0%, #1e293b 100%);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 14px;
+        padding: 1.15rem 1.2rem;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+        transition: transform 0.18s ease, border-color 0.18s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(56, 189, 248, 0.55);
+    }
+    .kpi-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+    .kpi-card.green::before { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .kpi-card.amber::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .kpi-card.rose::before  { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .kpi-card.violet::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+
+    .kpi-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.45rem;
+    }
+    .kpi-value {
+        font-size: 1.52rem;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-bottom: 0.55rem;
+        white-space: nowrap;
+    }
+    .kpi-pill {
+        display: inline-block;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.15);
+        color: #7dd3fc;
+    }
+    .kpi-pill.green { background: rgba(34, 197, 94, 0.16); color: #86efac; }
+    .kpi-pill.amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .kpi-pill.rose  { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .kpi-pill.violet { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+
+    /* TARJETAS DE HALLAZGOS Y CONTEXTO (MODO OSCURO ELEGANTE) */
     .story-card {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-left: 5px solid #2563eb;
-        border-radius: 10px;
-        padding: 1.05rem 1.25rem;
+        background: linear-gradient(145deg, #111827 0%, #172033 100%);
+        border: 1px solid rgba(59, 130, 246, 0.30);
+        border-left: 5px solid #3b82f6;
+        border-radius: 12px;
+        padding: 1.15rem 1.3rem;
         margin-bottom: 1rem;
-        color: #1e293b;
+        color: #e2e8f0;
         line-height: 1.55;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .story-card h4 {
-        margin: 0 0 0.4rem 0;
-        color: #0f172a;
+        margin: 0 0 0.42rem 0;
+        color: #93c5fd;
         font-size: 1.02rem;
         font-weight: 700;
     }
-    .story-card p {
-        margin: 0;
-        font-size: 0.92rem;
-    }
+    .story-card p { margin: 0; font-size: 0.91rem; color: #cbd5e1; }
+
     .story-card-green {
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        border-left: 5px solid #16a34a;
-        border-radius: 10px;
-        padding: 1.05rem 1.25rem;
+        background: linear-gradient(145deg, #0d1f17 0%, #122920 100%);
+        border: 1px solid rgba(34, 197, 94, 0.30);
+        border-left: 5px solid #22c55e;
+        border-radius: 12px;
+        padding: 1.15rem 1.3rem;
         margin-bottom: 1rem;
-        color: #14532d;
+        line-height: 1.55;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .story-card-green h4 {
-        margin: 0 0 0.4rem 0;
-        color: #14532d;
+        margin: 0 0 0.42rem 0;
+        color: #86efac;
         font-size: 1.02rem;
         font-weight: 700;
     }
-    .story-card-green p {
-        margin: 0;
-        font-size: 0.92rem;
-    }
+    .story-card-green p { margin: 0; font-size: 0.91rem; color: #d1fae5; }
+
     .story-card-amber {
-        background: #fffbeb;
-        border: 1px solid #fde68a;
-        border-left: 5px solid #d97706;
-        border-radius: 10px;
-        padding: 1.05rem 1.25rem;
+        background: linear-gradient(145deg, #21190d 0%, #2b2010 100%);
+        border: 1px solid rgba(245, 158, 11, 0.32);
+        border-left: 5px solid #f59e0b;
+        border-radius: 12px;
+        padding: 1.15rem 1.3rem;
         margin-bottom: 1rem;
-        color: #78350f;
+        line-height: 1.55;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .story-card-amber h4 {
-        margin: 0 0 0.4rem 0;
-        color: #78350f;
+        margin: 0 0 0.42rem 0;
+        color: #fcd34d;
         font-size: 1.02rem;
         font-weight: 700;
     }
-    .story-card-amber p {
-        margin: 0;
-        font-size: 0.92rem;
-    }
+    .story-card-amber p { margin: 0; font-size: 0.91rem; color: #fef3c7; }
+
     .story-card-red {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        border-left: 5px solid #dc2626;
-        border-radius: 10px;
-        padding: 1.05rem 1.25rem;
+        background: linear-gradient(145deg, #241013 0%, #2f1418 100%);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        border-left: 5px solid #ef4444;
+        border-radius: 12px;
+        padding: 1.15rem 1.3rem;
         margin-bottom: 1rem;
-        color: #7f1d1d;
+        line-height: 1.55;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
     }
     .story-card-red h4 {
-        margin: 0 0 0.4rem 0;
-        color: #7f1d1d;
+        margin: 0 0 0.42rem 0;
+        color: #fca5a5;
         font-size: 1.02rem;
         font-weight: 700;
     }
-    .story-card-red p {
-        margin: 0;
-        font-size: 0.92rem;
+    .story-card-red p { margin: 0; font-size: 0.91rem; color: #fee2e2; }
+
+    /* PESTAÑAS DE NAVEGACIÓN ESTILIZADAS */
+    div[data-baseweb="tab-list"] {
+        gap: 0.5rem;
+        background-color: #111827;
+        padding: 0.45rem;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
     }
     button[data-baseweb="tab"] {
-        font-weight: 700;
-        font-size: 0.94rem;
-        padding: 0.65rem 1.2rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+        padding: 0.6rem 1.15rem;
+        border-radius: 8px;
+        color: #94a3b8;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background-color: #1e293b !important;
+        color: #38bdf8 !important;
+        border-bottom: none !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -355,9 +450,10 @@ df, df_pedidos, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, var_pca
 # ==============================================================================
 with st.sidebar:
     st.markdown("""
-    <div style="background:#0f172a; padding:1rem; border-radius:10px; color:white; margin-bottom:1rem;">
-        <div style="font-size:1.1rem; font-weight:700;">Tienda TochoMorocho</div>
-        <div style="font-size:0.8rem; color:#94a3b8;">Portal de Administración y Abasto</div>
+    <div style="background:linear-gradient(135deg, #090d16 0%, #1e293b 100%); padding:1.15rem; border-radius:12px; color:white; margin-bottom:1.1rem; border:1px solid rgba(56,189,248,0.3);">
+        <div style="font-size:0.72rem; color:#38bdf8; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">Panel Operativo</div>
+        <div style="font-size:1.15rem; font-weight:800; margin-top:0.15rem;">Tienda TochoMorocho</div>
+        <div style="font-size:0.8rem; color:#94a3b8; margin-top:0.2rem;">Administración de Abasto y Cartera</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -391,43 +487,75 @@ elif bodega == "Bodega Externa":
 st.markdown("""
 <div class="hero-card">
     <div style="max-width: 78%;">
-        <div class="hero-title">Tienda TochoMorocho · Gestión Comercial y Control de Inventarios</div>
+        <div class="hero-eyebrow">Sistema Integral de Inteligencia Comercial</div>
+        <div class="hero-title">Tienda TochoMorocho · Control de Inventarios y Ventas</div>
         <div class="hero-subtitle">
-            Plataforma interna para el seguimiento de existencias por bodega, rentabilidad por departamento, auditoría de precios y atención a pedidos de cartera.
+            Monitoreo en tiempo real de existencias por bodega, rentabilidad por departamento, auditoría de precios y seguimiento de pedidos de clientes frecuentes y mayoristas.
         </div>
         <div class="badge-row">
             <span>Catálogo: 50 Referencias</span>
             <span>5 Departamentos</span>
-            <span>24 Pedidos Activos</span>
+            <span>24 Pedidos en Cartera</span>
             <span>Bodega Principal y Externa</span>
         </div>
     </div>
     <div>
-        <svg width="115" height="95" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="10" width="104" height="80" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
-            <rect x="22" y="54" width="14" height="24" rx="3" fill="#38bdf8"/>
-            <rect x="44" y="38" width="14" height="40" rx="3" fill="#7dd3fc"/>
-            <rect x="66" y="26" width="14" height="52" rx="3" fill="#bae6fd"/>
-            <rect x="88" y="44" width="14" height="34" rx="3" fill="#34d399"/>
-            <path d="M25 46 L48 31 L71 21 L95 36" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="25" cy="46" r="3.5" fill="#fde047"/>
-            <circle cx="48" cy="31" r="3.5" fill="#fde047"/>
-            <circle cx="71" cy="21" r="3.5" fill="#fde047"/>
-            <circle cx="95" cy="36" r="3.5" fill="#fde047"/>
+        <svg width="120" height="98" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="108" height="84" rx="14" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.45)" stroke-width="2"/>
+            <rect x="22" y="54" width="14" height="24" rx="3" fill="#0284c7"/>
+            <rect x="44" y="38" width="14" height="40" rx="3" fill="#38bdf8"/>
+            <rect x="66" y="26" width="14" height="52" rx="3" fill="#7dd3fc"/>
+            <rect x="88" y="42" width="14" height="36" rx="3" fill="#34d399"/>
+            <path d="M25 45 L48 30 L71 20 L95 34" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="25" cy="45" r="3.5" fill="#fbbf24"/>
+            <circle cx="48" cy="30" r="3.5" fill="#fbbf24"/>
+            <circle cx="71" cy="20" r="3.5" fill="#fbbf24"/>
+            <circle cx="95" cy="34" r="3.5" fill="#fbbf24"/>
         </svg>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
-# TARJETAS KPI EJECUTIVAS
-k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("Productos en Consulta", f"{len(df_f)} de {len(df)}", f"{df_f['categoria'].nunique()} departamentos")
-k2.metric("Capital en Inventario", f"${df_f['capital_inmovilizado'].sum():,.2f}", f"{df_f['stock_actual'].sum()} uds disponibles")
-k3.metric("Ingreso Potencial", f"${df_f['ingreso_potencial'].sum():,.2f}", f"+${(df_f['ingreso_potencial'].sum() - df_f['capital_inmovilizado'].sum()):,.2f} utilidad estimada")
-k4.metric("Margen Comercial Medio", f"{df_f['margen_pct'].mean():.1f}%", f"Mediana: {df_f['margen_pct'].median():.1f}%")
-k5.metric("Artículos sin Movimiento", f"{(df_f['vendidos'] == 0).sum()}", f"{((df_f['vendidos'] == 0).mean()*100):.0f}% del surtido", delta_color="inverse")
+# ==============================================================================
+# TARJETAS KPI PERSONALIZADAS (NÚMEROS COMPLETOS, VISIBLES Y SIN RECORTES)
+# ==============================================================================
+cap_inv = df_f["capital_inmovilizado"].sum()
+ing_pot = df_f["ingreso_potencial"].sum()
+util_est = ing_pot - cap_inv
+marg_prom = df_f["margen_pct"].mean() if len(df_f) > 0 else 0
+marg_med = df_f["margen_pct"].median() if len(df_f) > 0 else 0
+sin_mov = int((df_f["vendidos"] == 0).sum())
+pct_sin_mov = ((df_f["vendidos"] == 0).mean() * 100) if len(df_f) > 0 else 0
 
-st.write("")
+st.markdown(f"""
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Productos en Consulta</div>
+        <div class="kpi-value">{len(df_f)} de {len(df)}</div>
+        <span class="kpi-pill">{df_f['categoria'].nunique()} departamentos</span>
+    </div>
+    <div class="kpi-card violet">
+        <div class="kpi-label">Capital en Inventario</div>
+        <div class="kpi-value">${cap_inv:,.2f}</div>
+        <span class="kpi-pill violet">{int(df_f['stock_actual'].sum())} uds disponibles</span>
+    </div>
+    <div class="kpi-card green">
+        <div class="kpi-label">Ingreso Potencial</div>
+        <div class="kpi-value">${ing_pot:,.2f}</div>
+        <span class="kpi-pill green">+${util_est:,.2f} utilidad</span>
+    </div>
+    <div class="kpi-card amber">
+        <div class="kpi-label">Margen Comercial Medio</div>
+        <div class="kpi-value">{marg_prom:.1f}%</div>
+        <span class="kpi-pill amber">Mediana: {marg_med:.1f}%</span>
+    </div>
+    <div class="kpi-card rose">
+        <div class="kpi-label">Artículos sin Movimiento</div>
+        <div class="kpi-value">{sin_mov} SKUs</div>
+        <span class="kpi-pill rose">{pct_sin_mov:.0f}% del surtido</span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 # ==============================================================================
 # PESTAÑAS DEL PORTAL COMERCIAL (5 SECCIONES OPERATIVAS)
@@ -470,24 +598,24 @@ with u1:
         """, unsafe_allow_html=True)
 
     st.markdown("""
-    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1rem; margin-bottom:1.2rem; text-align:center;">
-        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Flujo Operativo de Abasto, Almacén y Entrega a Clientes</div>
+    <div style="background:#111827; border:1px solid rgba(148,163,184,0.22); border-radius:12px; padding:1rem; margin-bottom:1.2rem; text-align:center;">
+        <div style="font-weight:700; color:#e2e8f0; margin-bottom:0.55rem; font-size:0.95rem;">Flujo Operativo de Abasto, Almacén y Entrega a Clientes</div>
         <svg width="100%" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="14" width="195" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Abasto a Proveedores</text>
-            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 Productos en 5 Líneas</text>
+            <rect x="10" y="14" width="195" height="54" rx="8" fill="#0f294a" stroke="#38bdf8" stroke-width="1.5"/>
+            <text x="107" y="37" font-size="12" font-weight="bold" fill="#7dd3fc" text-anchor="middle">1. Abasto a Proveedores</text>
+            <text x="107" y="54" font-size="11" fill="#cbd5e1" text-anchor="middle">50 Productos en 5 Líneas</text>
             <path d="M210 41 L240 41" stroke="#64748b" stroke-width="2"/>
-            <rect x="245" y="14" width="195" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Resguardo Físico</text>
-            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">Bodega Principal / Externa</text>
+            <rect x="245" y="14" width="195" height="54" rx="8" fill="#0d291e" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="342" y="37" font-size="12" font-weight="bold" fill="#86efac" text-anchor="middle">2. Resguardo Físico</text>
+            <text x="342" y="54" font-size="11" fill="#cbd5e1" text-anchor="middle">Bodega Principal / Externa</text>
             <path d="M445 41 L475 41" stroke="#64748b" stroke-width="2"/>
-            <rect x="480" y="14" width="195" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Despacho de Pedidos</text>
-            <text x="577" y="54" font-size="11" fill="#334155" text-anchor="middle">Cartera Frecuente y Mayoreo</text>
+            <rect x="480" y="14" width="195" height="54" rx="8" fill="#2b2010" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="577" y="37" font-size="12" font-weight="bold" fill="#fcd34d" text-anchor="middle">3. Despacho de Pedidos</text>
+            <text x="577" y="54" font-size="11" fill="#cbd5e1" text-anchor="middle">Cartera Frecuente y Mayoreo</text>
             <path d="M680 41 L710 41" stroke="#64748b" stroke-width="2"/>
-            <rect x="715" y="14" width="175" height="54" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
-            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Corte Comercial</text>
-            <text x="802" y="54" font-size="11" fill="#334155" text-anchor="middle">Utilidad y Reposición</text>
+            <rect x="715" y="14" width="175" height="54" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="802" y="37" font-size="12" font-weight="bold" fill="#f8fafc" text-anchor="middle">4. Corte Comercial</text>
+            <text x="802" y="54" font-size="11" fill="#cbd5e1" text-anchor="middle">Utilidad y Reposición</text>
         </svg>
     </div>
     """, unsafe_allow_html=True)
@@ -503,7 +631,7 @@ with u1:
             color_continuous_scale="RdYlGn",
             title="Participación por Línea y Marca (Color = Margen %)"
         )
-        fig_tree.update_layout(height=400, margin=dict(t=40, l=5, r=5, b=5))
+        fig_tree.update_layout(height=400, margin=dict(t=40, l=5, r=5, b=5), paper_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_tree, use_container_width=True)
 
     with col_u1_b:
@@ -544,10 +672,11 @@ with u1:
             resumen_cli,
             names="Tipo de Cliente",
             values="Monto_Total",
-            hole=0.45,
+            hole=0.48,
+            color_discrete_sequence=["#0284c7", "#38bdf8", "#22c55e"],
             title="Participación de Ingresos por Tipo de Cliente"
         )
-        fig_cli.update_layout(height=360, margin=dict(t=40, b=10), legend=dict(orientation="h", y=-0.12))
+        fig_cli.update_layout(height=360, margin=dict(t=40, b=10), legend=dict(orientation="h", y=-0.12), paper_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_cli, use_container_width=True)
 
 # ------------------------------------------------------------------------------
@@ -602,8 +731,8 @@ with u2:
             labels={"costo_original": "Costo Unitario ($ MXN)", "categoria": "Departamento"},
             title="Distribución de Costos de Compra y Umbral de Alto Valor"
         )
-        fig_hist.add_vline(x=lim_sup_val, line_dash="dash", line_color="#dc2626", annotation_text=f"Corte: ${lim_sup_val:,.2f}")
-        fig_hist.update_layout(legend=dict(orientation="h", y=-0.22))
+        fig_hist.add_vline(x=lim_sup_val, line_dash="dash", line_color="#ef4444", annotation_text=f"Corte: ${lim_sup_val:,.2f}")
+        fig_hist.update_layout(legend=dict(orientation="h", y=-0.22), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_hist, use_container_width=True)
 
     with c_u2_2:
@@ -612,7 +741,7 @@ with u2:
             labels={"margen_pct": "Margen Bruto (%)", "categoria": ""},
             title="Comparación de Margen (%) entre Departamentos"
         )
-        fig_box_cat.update_layout(showlegend=False, xaxis_title="")
+        fig_box_cat.update_layout(showlegend=False, xaxis_title="", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_box_cat, use_container_width=True)
 
     outliers_df = df_f[df_f["costo_original"] > lim_sup_val][["sku_id", "categoria", "producto", "marca", "costo_original", "precio_venta", "stock_actual", "capital_inmovilizado"]].rename(
@@ -664,10 +793,10 @@ with u3:
         fig_comp = px.bar(
             comp_u3.melt(id_vars="Indicador", var_name="Estado", value_name="Valor"),
             x="Indicador", y="Valor", color="Estado", barmode="group", text_auto=".2f",
-            color_discrete_sequence=["#94a3b8", "#1d4ed8"],
+            color_discrete_sequence=["#64748b", "#38bdf8"],
             title="Comparativa Antes vs. Después de Depuración de Costos"
         )
-        fig_comp.update_layout(legend=dict(orientation="h", y=-0.2))
+        fig_comp.update_layout(legend=dict(orientation="h", y=-0.2), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_comp, use_container_width=True)
 
     with col_u3_2:
@@ -677,7 +806,7 @@ with u3:
             labels={"costo_zscore": "Índice Estandarizado (Z-Score)", "costo_minmax": "Escala Relativa [0 - 1]", "categoria": "Departamento"},
             title="Posicionamiento Relativo de Costos Normalizados"
         )
-        fig_esc.update_layout(legend=dict(orientation="h", y=-0.25))
+        fig_esc.update_layout(legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_esc, use_container_width=True)
 
     st.markdown("#### Bitácora Detallada de Productos Auditados (Antes vs. Después)")
@@ -755,7 +884,7 @@ with u4:
             labels={"costo_limpio": "Costo Ajustado ($ MXN)", "precio_venta": "Precio de Venta ($ MXN)", "categoria": "Departamento"},
             title="Relación Costo de Adquisición vs. Precio al Público"
         )
-        fig_ols.update_layout(legend=dict(orientation="h", y=-0.22))
+        fig_ols.update_layout(legend=dict(orientation="h", y=-0.22), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_ols, use_container_width=True)
 
     with col_u4_2:
@@ -784,8 +913,8 @@ with u4:
             labels={"predicho": "Precio Esperado ($)", "residuo": "Desviación ($)"},
             title="Desviaciones de Precio por Producto"
         )
-        fig_res.add_hline(y=0, line_dash="dash", line_color="#0f172a")
-        fig_res.update_layout(height=250, showlegend=False)
+        fig_res.add_hline(y=0, line_dash="dash", line_color="#94a3b8")
+        fig_res.update_layout(height=250, showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_res, use_container_width=True)
 
 # ------------------------------------------------------------------------------
@@ -816,13 +945,12 @@ with u5:
     else:
         df_f["seg_ver"] = df_f["segmento"]
 
-    # Fila 1: 2 gráficas anchas con leyenda inferior para que nunca se recorten
     c_u5_1, c_u5_2 = st.columns([0.9, 1.3])
     with c_u5_1:
         df_sil = pd.DataFrame({"Perfiles": list(sil_scores.keys()), "Cohesión": list(sil_scores.values())})
         fig_s = px.line(df_sil, x="Perfiles", y="Cohesión", markers=True, title="Calidad de Agrupación por Número de Perfiles")
-        fig_s.add_vline(x=best_k, line_dash="dash", line_color="#16a34a", annotation_text=f"Óptimo = {best_k}")
-        fig_s.update_layout(height=390)
+        fig_s.add_vline(x=best_k, line_dash="dash", line_color="#22c55e", annotation_text=f"Óptimo = {best_k}")
+        fig_s.update_layout(height=390, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_s, use_container_width=True)
     with c_u5_2:
         fig_pca = px.scatter(
@@ -831,10 +959,9 @@ with u5:
             labels={"PCA1": "Componente Principal 1", "PCA2": "Componente Principal 2", "seg_ver": "Segmento"},
             title=f"Mapa de Posicionamiento del Catálogo ({var_pca.sum()*100:.1f}% varianza)"
         )
-        fig_pca.update_layout(height=390, legend=dict(orientation="h", y=-0.25))
+        fig_pca.update_layout(height=390, legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_pca, use_container_width=True)
 
-    # Fila 2: Gráfico 3D a ancho completo para visualización clara y leyenda legible
     fig_3d = px.scatter_3d(
         df_f, x="costo_limpio", y="margen_pct", z="stock_actual",
         color="seg_ver", hover_name="marca",
@@ -844,7 +971,8 @@ with u5:
     fig_3d.update_layout(
         height=520,
         margin=dict(l=10, r=10, b=40, t=45),
-        legend=dict(orientation="h", y=-0.08, x=0.05)
+        legend=dict(orientation="h", y=-0.08, x=0.05),
+        paper_bgcolor="rgba(0,0,0,0)"
     )
     st.plotly_chart(fig_3d, use_container_width=True)
 
@@ -892,15 +1020,26 @@ with u5:
         ingreso_liq = (estancados["ingreso_potencial"] * (1 - desc_pct / 100)).sum()
         balance_liq = ingreso_liq - cap_estancado
 
-        s1, s2 = st.columns(2)
-        s1.metric("Capital Detenido", f"${cap_estancado:,.2f}", f"{len(estancados)} SKUs sin ventas")
-        s2.metric(f"Efectivo Recuperado (-{desc_pct}%)", f"${ingreso_liq:,.2f}", f"Balance: ${balance_liq:+,.2f}")
+        st.markdown(f"""
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:0.8rem;">
+            <div class="kpi-card amber">
+                <div class="kpi-label">Capital Detenido</div>
+                <div class="kpi-value" style="font-size:1.3rem;">${cap_estancado:,.2f}</div>
+                <span class="kpi-pill amber">{len(estancados)} SKUs sin ventas</span>
+            </div>
+            <div class="kpi-card green">
+                <div class="kpi-label">Recuperado (-{desc_pct}%)</div>
+                <div class="kpi-value" style="font-size:1.3rem;">${ingreso_liq:,.2f}</div>
+                <span class="kpi-pill green">Balance: ${balance_liq:+,.2f}</span>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
         fig_sim = go.Figure(data=[
             go.Bar(name="Costo Invertido", x=["Inventario sin Movimiento"], y=[cap_estancado], marker_color="#64748b"),
-            go.Bar(name=f"Ingreso Liquidación (-{desc_pct}%)", x=["Inventario sin Movimiento"], y=[ingreso_liq], marker_color="#16a34a")
+            go.Bar(name=f"Ingreso Liquidación (-{desc_pct}%)", x=["Inventario sin Movimiento"], y=[ingreso_liq], marker_color="#22c55e")
         ])
-        fig_sim.update_layout(barmode="group", height=250, margin=dict(t=25, b=10), title="Proyección de Recuperación de Caja (MXN)")
+        fig_sim.update_layout(barmode="group", height=250, margin=dict(t=25, b=10), title="Proyección de Recuperación de Caja (MXN)", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_sim, use_container_width=True)
 
     with sim_c2:
