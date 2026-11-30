@@ -13,7 +13,7 @@ from sklearn.metrics import silhouette_score
 # CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
 # ==============================================================================
 st.set_page_config(
-    page_title="Tienda TochoMorocho | Control y Análisis de Inventarios",
+    page_title="Tienda TochoMorocho | Portal de Gestión y Analítica",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -151,7 +151,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==============================================================================
-# FUNCIONES DE ENMASCARAMIENTO DE DATOS PERSONALES
+# FORMATEO DE IDENTIFICADORES DE CARTERA
 # ==============================================================================
 def censurar_nombre(nombre):
     partes = str(nombre).split()
@@ -314,7 +314,6 @@ def cargar_pipeline():
     df["PCA1"] = coords[:, 0]
     df["PCA2"] = coords[:, 1]
 
-    # Registro ampliado de Pedidos y Clientes Frecuentes (24 folios)
     pedidos_raw = [
         ("PED-1041", "2026-11-02", "Alejandro Ruiz", "5548291043", "Huggies Ultra Confort Etapa 4", 4, 1260.00, "Cliente Frecuente", "Entregado"),
         ("PED-1042", "2026-11-03", "Fernanda Gómez", "5539104821", "Ariel Revitacolor Garrafa 8.5 L", 3, 1020.00, "Cliente Frecuente", "Entregado"),
@@ -358,20 +357,20 @@ with st.sidebar:
     st.markdown("""
     <div style="background:#0f172a; padding:1rem; border-radius:10px; color:white; margin-bottom:1rem;">
         <div style="font-size:1.1rem; font-weight:700;">Tienda TochoMorocho</div>
-        <div style="font-size:0.8rem; color:#94a3b8;">Control de Inventario y Pedidos · INC-2505</div>
+        <div style="font-size:0.8rem; color:#94a3b8;">Sistema de Gestión Comercial e Inventarios</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("#### Filtros de Exploración")
+    st.markdown("#### Filtros de Consulta")
     busqueda = st.text_input("Buscar producto, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
-    cats = st.multiselect("Categoría Comercial:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
+    cats = st.multiselect("Departamento Comercial:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
     estados = st.multiselect("Estado de Rotación:", sorted(df["estado_rotacion"].unique()), default=sorted(df["estado_rotacion"].unique()))
     bodega = st.radio("Ubicación de Almacén:", ["Todas las bodegas", "Bodega Principal", "Bodega Externa"])
     
     st.divider()
-    st.markdown("#### Simulación de Clústeres")
+    st.markdown("#### Configuración de Segmentos")
     k_sim = st.slider("Número de clústeres (k):", 2, 6, best_k)
-    st.info(f"Valor óptimo por Silueta: **k = {best_k}** (`0.4055`)")
+    st.info(f"Agrupación óptima por Silueta: **k = {best_k}** (`0.4055`)")
 
 df_f = df[df["categoria"].isin(cats) & df["estado_rotacion"].isin(estados)].copy()
 if busqueda.strip():
@@ -392,15 +391,15 @@ elif bodega == "Bodega Externa":
 st.markdown("""
 <div class="hero-card">
     <div style="max-width: 78%;">
-        <div class="hero-title">Tienda TochoMorocho · Inteligencia de Inventarios</div>
+        <div class="hero-title">Tienda TochoMorocho · Portal de Operaciones y Analítica</div>
         <div class="hero-subtitle">
-            Diagnóstico estadístico, saneamiento de datos, modelado inferencial y segmentación K-Means aplicado al catálogo comercial y control de pedidos.
+            Control de inventario multidepartamental, rentabilidad por línea de producto, seguimiento de cartera y simulación de flujo de efectivo.
         </div>
         <div class="badge-row">
-            <span>Proyecto Final INC-2505</span>
-            <span>Catálogo: 50 SKUs</span>
-            <span>24 Pedidos Registrados</span>
-            <span>Analítica Integral</span>
+            <span>Catálogo Activo: 50 SKUs</span>
+            <span>5 Departamentos</span>
+            <span>24 Pedidos en Cartera</span>
+            <span>2 Almacenes Operativos</span>
         </div>
     </div>
     <div>
@@ -422,7 +421,7 @@ st.markdown("""
 
 # TARJETAS KPI EJECUTIVAS
 k1, k2, k3, k4, k5 = st.columns(5)
-k1.metric("SKUs Analizados", f"{len(df_f)} de {len(df)}", f"{df_f['categoria'].nunique()} categorías activas")
+k1.metric("SKUs Analizados", f"{len(df_f)} de {len(df)}", f"{df_f['categoria'].nunique()} departamentos activos")
 k2.metric("Capital Inmovilizado", f"${df_f['capital_inmovilizado'].sum():,.2f}", f"{df_f['stock_actual'].sum()} uds en almacén")
 k3.metric("Valor Potencial Venta", f"${df_f['ingreso_potencial'].sum():,.2f}", f"+${(df_f['ingreso_potencial'].sum() - df_f['capital_inmovilizado'].sum()):,.2f} margen bruto")
 k4.metric("Margen Bruto Promedio", f"{df_f['margen_pct'].mean():.1f}%", f"Mediana: {df_f['margen_pct'].median():.1f}%")
@@ -434,7 +433,7 @@ st.write("")
 # PESTAÑAS DE LAS 6 UNIDADES DEL PROGRAMA
 # ==============================================================================
 u1, u2, u3, u4, u5, u6 = st.tabs([
-    "Unidad 1 · Situación y Ética",
+    "Unidad 1 · Operación y Catálogo",
     "Unidad 2 · Descriptiva",
     "Unidad 3 · Limpieza",
     "Unidad 4 · Inferencia",
@@ -443,54 +442,54 @@ u1, u2, u3, u4, u5, u6 = st.tabs([
 ])
 
 # ------------------------------------------------------------------------------
-# UNIDAD 1: SITUACIÓN, INVENTARIO GENERAL Y REGISTRO DE PEDIDOS
+# UNIDAD 1: OPERACIÓN, INVENTARIO GENERAL Y REGISTRO DE PEDIDOS
 # ------------------------------------------------------------------------------
 with u1:
-    st.markdown("### Contexto Operativo, Estructura de Datos y Control de Pedidos")
+    st.markdown("### Panorama Comercial, Inventario y Registro de Pedidos")
     
     c_txt1, c_txt2, c_txt3 = st.columns(3)
     with c_txt1:
         st.markdown("""
         <div class="story-card">
-            <h4>Planteamiento y Pregunta de Decisión</h4>
-            <p><strong>Tienda TochoMorocho</strong> mantiene <strong>$83,864.00 MXN</strong> inmovilizados en 352 unidades físicas. El objetivo es detectar qué productos frenan la liquidez, corregir márgenes negativos y optimizar las compras por segmento.</p>
+            <h4>Objetivo Comercial y Liquidez</h4>
+            <p><strong>Tienda TochoMorocho</strong> mantiene <strong>$83,864.00 MXN</strong> invertidos en 352 unidades físicas. El propósito de este tablero es identificar artículos detenidos, corregir precios con margen negativo y optimizar el resurtido por línea.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt2:
         st.markdown("""
         <div class="story-card">
-            <h4>Arquitectura y Tipos de Variables</h4>
-            <p>Catálogo estructurado de <strong>50 productos</strong> en 5 departamentos comerciales. Integra variables discretas (unidades compradas/vendidas), continuas (costos y márgenes), nominales (marcas y categorías) y ordinales (presentaciones).</p>
+            <h4>Estructura del Surtido</h4>
+            <p>El catálogo reúne <strong>50 productos</strong> en 5 departamentos comerciales, registrando unidades compradas y vendidas (discretas), costos y márgenes (continuas), marcas (nominales) y presentaciones por paquete (ordinales).</p>
         </div>
         """, unsafe_allow_html=True)
     with c_txt3:
         st.markdown("""
         <div class="story-card-green">
-            <h4>Confidencialidad y Control de Acceso</h4>
-            <p>Para resguardar los datos personales en el historial comercial, los nombres y teléfonos de los clientes se muestran parcialmente ocultos (<code>A*******o R**z</code>, <code>55******43</code>) y las sedes físicas se identifican como <code>Bodega Principal</code> y <code>Bodega Externa</code>.</p>
+            <h4>Cobertura Logística y Cartera</h4>
+            <p>Las existencias se distribuyen entre <strong>Bodega Principal</strong> y <strong>Bodega Externa</strong>, vinculadas directamente con el historial de pedidos de clientes frecuentes, mayoristas y compradores nuevos de la tienda.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    # Diagrama Visual SVG de Flujo de Información
+    # Diagrama de Flujo Operativo
     st.markdown("""
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1rem; margin-bottom:1.2rem; text-align:center;">
-        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Flujo de Operación y Resguardo de Datos en Tienda TochoMorocho</div>
+        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Circuito Operativo de Inventarios y Atención a Pedidos</div>
         <svg width="100%" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg">
             <rect x="10" y="14" width="195" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Catálogo y Pedidos</text>
-            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + 24 Pedidos</text>
+            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Recepción y Catálogo</text>
+            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs en 5 Departamentos</text>
             <path d="M210 41 L240 41" stroke="#64748b" stroke-width="2"/>
             <rect x="245" y="14" width="195" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Privacidad de Clientes</text>
-            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">A*******o R**z | 55******43</text>
+            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Almacenamiento</text>
+            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">Bodega Principal / Externa</text>
             <path d="M445 41 L475 41" stroke="#64748b" stroke-width="2"/>
             <rect x="480" y="14" width="195" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Control de Almacenes</text>
-            <text x="577" y="54" font-size="11" fill="#334155" text-anchor="middle">Bodega Principal / Externa</text>
+            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Gestión de Pedidos</text>
+            <text x="577" y="54" font-size="11" fill="#334155" text-anchor="middle">Frecuentes y Mayoristas</text>
             <path d="M680 41 L710 41" stroke="#64748b" stroke-width="2"/>
             <rect x="715" y="14" width="175" height="54" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
-            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Consulta Ejecutiva</text>
-            <text x="802" y="54" font-size="11" fill="#334155" text-anchor="middle">Sin Credenciales Expuestas</text>
+            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Control Financiero</text>
+            <text x="802" y="54" font-size="11" fill="#334155" text-anchor="middle">Márgenes y Reposición</text>
         </svg>
     </div>
     """, unsafe_allow_html=True)
@@ -564,14 +563,14 @@ with u2:
         st.markdown("""
         <div class="story-card">
             <h4>Tendencia Central y Dispersión de Costos</h4>
-            <p>La <strong>media del costo crudo ($366.36)</strong> supera en más del doble a la <strong>mediana ($165.00)</strong>, con una desviación estándar de <strong>$872.30</strong> y un rango de <strong>$5,804.00</strong>. Esto confirma un fuerte sesgo positivo ocasionado por artículos electrónicos y automotrices de alto valor.</p>
+            <p>La <strong>media del costo crudo ($366.36)</strong> supera en más del doble a la <strong>mediana ($165.00)</strong>, con una desviación estándar de <strong>$872.30</strong> y un rango de <strong>$5,804.00</strong>. Esto refleja un sesgo positivo marcado por artículos electrónicos y automotrices de mayor precio.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u2_t2:
         st.markdown("""
         <div class="story-card-amber">
             <h4>Detección de Valores Extremos (Regla de Tukey)</h4>
-            <p>Con cuartiles <strong>Q1 = $107.50</strong> y <strong>Q3 = $252.50</strong> (IQR = $145.00), el corte superior de Tukey se fija en <strong>$470.00 MXN</strong>. Los productos que superan este umbral representan anomalías estadísticas que distorsionan el promedio general de la tienda.</p>
+            <p>Con cuartiles <strong>Q1 = $107.50</strong> y <strong>Q3 = $252.50</strong> (IQR = $145.00), el límite superior de Tukey se ubica en <strong>$470.00 MXN</strong>. Los productos que superan este umbral representan artículos atípicos que elevan el promedio general del inventario.</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -623,21 +622,21 @@ with u3:
         st.markdown("""
         <div class="story-card">
             <h4>1. Imputación Robusta por Mediana</h4>
-            <p>Se corrigieron <strong>3 costos faltantes (NaN)</strong> y 2 etiquetas de texto <code>'AGOTADO'</code> convertidas a <code>0</code>. Se aplicó la <strong>mediana ($165.00)</strong> porque conserva la tendencia real sin contaminarse por equipos de alto precio.</p>
+            <p>Se completaron <strong>3 costos faltantes (NaN)</strong> y 2 etiquetas de texto <code>'AGOTADO'</code> convertidas a <code>0</code>. Se empleó la <strong>mediana ($165.00)</strong> porque conserva la referencia real del surtido sin alterarse por equipos de alto precio.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t2:
         st.markdown("""
         <div class="story-card-green">
             <h4>2. Acotamiento de Extremos (Capping)</h4>
-            <p>En lugar de descartar productos de electrónica, se acotaron al límite de Tukey (<strong>$456.88</strong>). Esto conserva el <strong>100% de los 50 SKUs</strong> y reduce la desviación estándar de <strong>$872.30 a $113.75 (-87.0%)</strong>.</p>
+            <p>En lugar de descartar artículos de electrónica, se acotaron al límite de Tukey (<strong>$456.88</strong>). Esto conserva el <strong>100% de los 50 SKUs</strong> y reduce la desviación estándar de <strong>$872.30 a $113.75 (-87.0%)</strong>.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u3_t3:
         st.markdown("""
         <div class="story-card">
             <h4>3. Estandarización Z-Score y Min-Max</h4>
-            <p>Para que el costo en pesos no opaque al porcentaje de margen durante el agrupamiento, las variables se transformaron a escalas comparables <strong>Z-Score</strong> ($\mu=0, \sigma=1$) y <strong>Min-Max</strong> ($[0, 1]$).</p>
+            <p>Para que el costo en pesos no opaque al porcentaje de margen durante la segmentación, las variables se transformaron a escalas comparables <strong>Z-Score</strong> ($\mu=0, \sigma=1$) y <strong>Min-Max</strong> ($[0, 1]$).</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -707,7 +706,7 @@ with u4:
         <div class="story-card">
             <h4>Prueba t de Welch (Margen %: Con Ventas vs. Estancados)</h4>
             <p><strong>Planteamiento:</strong> H₀: μ(con ventas) = μ(sin ventas) frente a H₁: μ(con ventas) ≠ μ(sin ventas).<br>
-            <strong>Hallazgo:</strong> Media con ventas = <strong>{con_v.mean():.2f}%</strong> vs. sin ventas = <strong>{sin_v.mean():.2f}%</strong>. Con <strong>t = {t_st:.4f}</strong> y <strong>p = {p_t:.4f}</strong> (IC 95%: [{ci_low:.2f}%, {ci_high:.2f}%]), no existe diferencia significativa: el porcentaje de ganancia no frena las ventas.</p>
+            <strong>Hallazgo:</strong> Media con ventas = <strong>{con_v.mean():.2f}%</strong> vs. sin ventas = <strong>{sin_v.mean():.2f}%</strong>. Con <strong>t = {t_st:.4f}</strong> y <strong>p = {p_t:.4f}</strong> (IC 95%: [{ci_low:.2f}%, {ci_high:.2f}%]), no existe diferencia significativa: el porcentaje de margen no frena la rotación.</p>
         </div>
         """, unsafe_allow_html=True)
     with c_u4_t2:
@@ -865,7 +864,7 @@ with u6:
         """, unsafe_allow_html=True)
 
     st.divider()
-    with st.expander("Matriz de Cumplimiento por Rubro · Evaluación Final INC-2505", expanded=True):
+    with st.expander("Matriz de Cumplimiento por Rubro · Evaluación Final", expanded=True):
         rubrica_df = pd.DataFrame({
             "#": ["1", "2", "3", "4", "5", "6"],
             "Rubro de Evaluación": [
