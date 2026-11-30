@@ -10,10 +10,10 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==============================================================================
-# CONFIGURACIÓN DE PÁGINA Y SISTEMA DE DISEÑO VISUAL (CSS + SVG)
+# CONFIGURACIÓN DE PÁGINA Y ESTILOS VISUALES
 # ==============================================================================
 st.set_page_config(
-    page_title="INC-2505 | Tienda TochoMorocho · Inteligencia de Inventarios",
+    page_title="Tienda TochoMorocho | Control y Análisis de Inventarios",
     page_icon="🛍️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -25,41 +25,39 @@ st.markdown("""
         padding-top: 1.2rem;
         padding-bottom: 2.5rem;
     }
-    /* Banner Principal */
     .hero-card {
         background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
-        padding: 1.8rem 2.2rem;
+        padding: 1.7rem 2.1rem;
         border-radius: 16px;
         color: #ffffff;
         margin-bottom: 1.4rem;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.20);
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
     .hero-title {
-        font-size: 1.85rem;
+        font-size: 1.8rem;
         font-weight: 800;
-        margin: 0 0 0.4rem 0;
+        margin: 0 0 0.35rem 0;
         letter-spacing: -0.02em;
     }
     .hero-subtitle {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
         color: #e0f2fe;
-        margin: 0 0 0.9rem 0;
+        margin: 0 0 0.85rem 0;
         line-height: 1.45;
     }
     .badge-row span {
         background: rgba(255, 255, 255, 0.16);
         border: 1px solid rgba(255, 255, 255, 0.28);
-        padding: 0.28rem 0.75rem;
+        padding: 0.26rem 0.72rem;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 600;
-        margin-right: 0.5rem;
+        margin-right: 0.45rem;
         display: inline-block;
     }
-    /* Tarjetas de Métricas KPI */
     div[data-testid="stMetric"] {
         background: #ffffff;
         border: 1px solid #e2e8f0;
@@ -68,21 +66,20 @@ st.markdown("""
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    /* Cajas de Texto Narrativo */
     .story-card {
         background: #f8fafc;
         border: 1px solid #e2e8f0;
         border-left: 5px solid #2563eb;
         border-radius: 10px;
-        padding: 1.1rem 1.3rem;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
         color: #1e293b;
         line-height: 1.55;
     }
     .story-card h4 {
-        margin: 0 0 0.45rem 0;
+        margin: 0 0 0.4rem 0;
         color: #0f172a;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         font-weight: 700;
     }
     .story-card p {
@@ -94,14 +91,14 @@ st.markdown("""
         border: 1px solid #bbf7d0;
         border-left: 5px solid #16a34a;
         border-radius: 10px;
-        padding: 1.1rem 1.3rem;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
         color: #14532d;
     }
     .story-card-green h4 {
-        margin: 0 0 0.45rem 0;
+        margin: 0 0 0.4rem 0;
         color: #14532d;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         font-weight: 700;
     }
     .story-card-green p {
@@ -113,14 +110,14 @@ st.markdown("""
         border: 1px solid #fde68a;
         border-left: 5px solid #d97706;
         border-radius: 10px;
-        padding: 1.1rem 1.3rem;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
         color: #78350f;
     }
     .story-card-amber h4 {
-        margin: 0 0 0.45rem 0;
+        margin: 0 0 0.4rem 0;
         color: #78350f;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         font-weight: 700;
     }
     .story-card-amber p {
@@ -132,21 +129,20 @@ st.markdown("""
         border: 1px solid #fecaca;
         border-left: 5px solid #dc2626;
         border-radius: 10px;
-        padding: 1.1rem 1.3rem;
+        padding: 1.05rem 1.25rem;
         margin-bottom: 1rem;
         color: #7f1d1d;
     }
     .story-card-red h4 {
-        margin: 0 0 0.45rem 0;
+        margin: 0 0 0.4rem 0;
         color: #7f1d1d;
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         font-weight: 700;
     }
     .story-card-red p {
         margin: 0;
         font-size: 0.92rem;
     }
-    /* Pestañas */
     button[data-baseweb="tab"] {
         font-weight: 700;
         font-size: 0.93rem;
@@ -156,7 +152,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==============================================================================
-# FUNCIONES DE SEGURIDAD Y ENMASCARAMIENTO DE CLIENTES
+# FUNCIONES DE ENMASCARAMIENTO DE DATOS PERSONALES
 # ==============================================================================
 def censurar_nombre(nombre):
     partes = str(nombre).split()
@@ -167,7 +163,7 @@ def censurar_telefono(tel):
     return t[:2] + "*" * (len(t) - 4) + t[-2:]
 
 # ==============================================================================
-# PIPELINE ANALÍTICO INTEGRAL (50 SKUs · TIENDA TOCHOMOROCHO)
+# CARGA DE INVENTARIO (50 SKUs) Y REGISTRO DE PEDIDOS DE CLIENTES
 # ==============================================================================
 @st.cache_data
 def cargar_pipeline():
@@ -235,12 +231,6 @@ def cargar_pipeline():
         ])
     ]
 
-    clientes_lista = [
-        ("Alejandro Ruiz", "5548291043"),
-        ("Fernanda Gómez", "5539104821"),
-        ("Roberto Sánchez", "5582940175")
-    ]
-
     rows = []
     sku = 1
     for cat, items in catalogo:
@@ -253,7 +243,6 @@ def cargar_pipeline():
             stock = comprados - vendidos
             bodega_prin = int(np.ceil(stock * 0.6))
             bodega_ext = stock - bodega_prin
-            nom_raw, tel_raw = clientes_lista[sku % 3]
             rows.append({
                 "sku_id": sku,
                 "producto": prod,
@@ -266,9 +255,7 @@ def cargar_pipeline():
                 "stock_bodega_prin": bodega_prin,
                 "stock_bodega_ext": bodega_ext,
                 "costo_original": float(costo),
-                "precio_venta": float(venta),
-                "Cliente": censurar_nombre(nom_raw),
-                "Teléfono": censurar_telefono(tel_raw)
+                "precio_venta": float(venta)
             })
             sku += 1
 
@@ -328,23 +315,44 @@ def cargar_pipeline():
     df["PCA1"] = coords[:, 0]
     df["PCA2"] = coords[:, 1]
 
-    return df, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, pca.explained_variance_ratio_
+    # Tabla independiente de Registro de Pedidos y Clientes Frecuentes
+    pedidos_raw = [
+        ("PED-1041", "2026-11-12", "Alejandro Ruiz", "5548291043", "Huggies Ultra Confort Etapa 4", 4, 1260.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1042", "2026-11-14", "Fernanda Gómez", "5539104821", "Ariel Revitacolor Garrafa 8.5 L", 3, 1020.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1043", "2026-11-15", "Roberto Sánchez", "5582940175", "Salvo Limón Botella 2.6 L", 6, 720.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1044", "2026-11-18", "Patricia Navarro", "5521948372", "Zucaritas Kellogg's Caja 1.2 kg", 5, 690.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1045", "2026-11-20", "Alejandro Ruiz", "5548291043", "Head & Shoulders Manzana 1.0 L", 4, 660.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1046", "2026-11-22", "Sofía Castellanos", "5567382910", "Castrol GTX 20W-50 Garrafa", 2, 970.00, "Cliente Nuevo", "En Ruta"),
+        ("PED-1047", "2026-11-24", "Fernanda Gómez", "5539104821", "Lala UHT Caja 12 litros", 3, 945.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1048", "2026-11-25", "Miguel Ángel Torres", "5591048273", "Nescafé Clásico Frasco 350 g", 4, 800.00, "Cliente Frecuente", "En Preparación"),
+        ("PED-1049", "2026-11-27", "Roberto Sánchez", "5582940175", "Capullo 100% Puro 845 ml", 10, 680.00, "Cliente Mayorista", "Entregado"),
+        ("PED-1050", "2026-11-28", "Valeria Domínguez", "5538291044", "Dove Original Pack 8 piezas", 3, 555.00, "Cliente Nuevo", "Pendiente"),
+        ("PED-1051", "2026-11-29", "Alejandro Ruiz", "5548291043", "Huggies Supreme Etapa 3", 3, 1170.00, "Cliente Frecuente", "Entregado"),
+        ("PED-1052", "2026-11-30", "Patricia Navarro", "5521948372", "Bonafont Paquete 12x1 L", 5, 760.00, "Cliente Frecuente", "En Ruta"),
+    ]
+    df_pedidos = pd.DataFrame(pedidos_raw, columns=[
+        "Folio", "Fecha", "Cliente", "Teléfono", "Producto Solicitado", "Cantidad", "Total ($)", "Tipo de Cliente", "Estatus"
+    ])
+    df_pedidos["Cliente"] = df_pedidos["Cliente"].apply(censurar_nombre)
+    df_pedidos["Teléfono"] = df_pedidos["Teléfono"].apply(censurar_telefono)
 
-df, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, var_pca = cargar_pipeline()
+    return df, df_pedidos, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, pca.explained_variance_ratio_
+
+df, df_pedidos, tukey_raw, mediana_costo, l_sup_imp, sil_scores, best_k, var_pca = cargar_pipeline()
 
 # ==============================================================================
-# BARRA LATERAL EJECUTIVA
+# BARRA LATERAL DE FILTROS
 # ==============================================================================
 with st.sidebar:
     st.markdown("""
     <div style="background:#0f172a; padding:1rem; border-radius:10px; color:white; margin-bottom:1rem;">
         <div style="font-size:1.1rem; font-weight:700;">🛍️ Tienda TochoMorocho</div>
-        <div style="font-size:0.8rem; color:#94a3b8;">Panel Ejecutivo de Inventarios · INC-2505</div>
+        <div style="font-size:0.8rem; color:#94a3b8;">Control de Inventario y Pedidos · INC-2505</div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("#### 🎛️ Filtros de Exploración")
-    busqueda = st.text_input("🔍 Buscar producto, marca o cliente:", placeholder="Ej. Huggies, Ariel, Samsung...")
+    busqueda = st.text_input("🔍 Buscar producto, marca o SKU:", placeholder="Ej. Huggies, Ariel, Samsung...")
     cats = st.multiselect("Categoría Comercial:", sorted(df["categoria"].unique()), default=sorted(df["categoria"].unique()))
     estados = st.multiselect("Estado de Rotación:", sorted(df["estado_rotacion"].unique()), default=sorted(df["estado_rotacion"].unique()))
     bodega = st.radio("Ubicación de Almacén:", ["Todas las bodegas", "Bodega Principal", "Bodega Externa"])
@@ -359,7 +367,6 @@ if busqueda.strip():
     mask = (
         df_f["producto"].str.contains(busqueda, case=False, na=False) |
         df_f["marca"].str.contains(busqueda, case=False, na=False) |
-        df_f["Cliente"].str.contains(busqueda, case=False, na=False) |
         df_f["sku_id"].astype(str).eq(busqueda.strip())
     )
     df_f = df_f[mask]
@@ -369,19 +376,19 @@ elif bodega == "Bodega Externa":
     df_f = df_f[df_f["stock_bodega_ext"] > 0]
 
 # ==============================================================================
-# BANNER SUPERIOR CON ILUSTRACIÓN SVG INTEGRADA
+# BANNER SUPERIOR
 # ==============================================================================
 st.markdown("""
 <div class="hero-card">
     <div style="max-width: 78%;">
         <div class="hero-title">Tienda TochoMorocho · Inteligencia de Inventarios</div>
         <div class="hero-subtitle">
-            Diagnóstico estadístico, limpieza de calidad, modelado inferencial y segmentación K-Means aplicado al catálogo comercial y cartera de pedidos.
+            Diagnóstico estadístico, saneamiento de datos, modelado inferencial y segmentación K-Means aplicado al catálogo comercial y control de pedidos.
         </div>
         <div class="badge-row">
             <span>🎓 Proyecto Final INC-2505</span>
             <span>📦 Catálogo: 50 SKUs</span>
-            <span>🔒 Protección de Datos Activa</span>
+            <span>🔒 Privacidad de Clientes</span>
             <span>📊 Analítica Integral</span>
         </div>
     </div>
@@ -425,10 +432,10 @@ u1, u2, u3, u4, u5, u6 = st.tabs([
 ])
 
 # ------------------------------------------------------------------------------
-# UNIDAD 1: SITUACIÓN, TIPOLOGÍA DE DATOS, SEGURIDAD Y ÉTICA
+# UNIDAD 1: SITUACIÓN, ESTRUCTURA DE DATOS, SEGURIDAD Y REGISTRO DE PEDIDOS
 # ------------------------------------------------------------------------------
 with u1:
-    st.markdown("### Contexto Operativo, Estructura de Datos y Privacidad de Clientes")
+    st.markdown("### Contexto Operativo, Estructura de Datos y Control de Pedidos")
     
     c_txt1, c_txt2, c_txt3 = st.columns(3)
     with c_txt1:
@@ -448,30 +455,30 @@ with u1:
     with c_txt3:
         st.markdown("""
         <div class="story-card-green">
-            <h4>🔒 Protección de Identidad del Cliente</h4>
-            <p>Para resguardar la privacidad de los compradores frecuentes, el sistema aplica <strong>enmascaramiento automático</strong> sobre el nombre del <code>Cliente</code> (<code>A*******o R***z</code>) y su <code>Teléfono</code> (<code>55******43</code>), además de anonimizar las bodegas.</p>
+            <h4>🔒 Confidencialidad y Control de Acceso</h4>
+            <p>Para resguardar los datos personales en el historial comercial, los nombres y teléfonos de los clientes se muestran parcialmente ocultos (<code>A*******o R**z</code>, <code>55******43</code>) y las sedes físicas se identifican como <code>Bodega Principal</code> y <code>Bodega Externa</code>.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    # Diagrama Visual SVG de Arquitectura de Seguridad y Privacidad
+    # Diagrama Visual SVG de Flujo de Información
     st.markdown("""
     <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:1rem; margin-bottom:1.2rem; text-align:center;">
-        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Flujo de Protección y Privacidad de la Información</div>
+        <div style="font-weight:700; color:#0f172a; margin-bottom:0.5rem; font-size:0.95rem;">Flujo de Operación y Resguardo de Datos en Tienda TochoMorocho</div>
         <svg width="100%" height="82" viewBox="0 0 900 82" xmlns="http://www.w3.org/2000/svg">
             <rect x="10" y="14" width="195" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Registro Comercial</text>
-            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + Pedidos Clientes</text>
+            <text x="107" y="37" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Catálogo y Pedidos</text>
+            <text x="107" y="54" font-size="11" fill="#334155" text-anchor="middle">50 SKUs + Cartera Clientes</text>
             <path d="M210 41 L240 41" stroke="#64748b" stroke-width="2"/>
             <rect x="245" y="14" width="195" height="54" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Censura de Clientes</text>
-            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">A*******o R***z | 55******43</text>
+            <text x="342" y="37" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">2. Privacidad de Clientes</text>
+            <text x="342" y="54" font-size="11" fill="#334155" text-anchor="middle">A*******o R**z | 55******43</text>
             <path d="M445 41 L475 41" stroke="#64748b" stroke-width="2"/>
             <rect x="480" y="14" width="195" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Anonimización Sedes</text>
+            <text x="577" y="37" font-size="12" font-weight="bold" fill="#78350f" text-anchor="middle">3. Control de Almacenes</text>
             <text x="577" y="54" font-size="11" fill="#334155" text-anchor="middle">Bodega Principal / Externa</text>
             <path d="M680 41 L710 41" stroke="#64748b" stroke-width="2"/>
             <rect x="715" y="14" width="175" height="54" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
-            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Consulta Segura</text>
+            <text x="802" y="37" font-size="12" font-weight="bold" fill="#0f172a" text-anchor="middle">4. Consulta Ejecutiva</text>
             <text x="802" y="54" font-size="11" fill="#334155" text-anchor="middle">Sin Credenciales Expuestas</text>
         </svg>
     </div>
@@ -488,15 +495,44 @@ with u1:
             color_continuous_scale="RdYlGn",
             title="Distribución por Categoría y Marca (Color = Margen %)"
         )
-        fig_tree.update_layout(height=420, margin=dict(t=40, l=5, r=5, b=5))
+        fig_tree.update_layout(height=390, margin=dict(t=40, l=5, r=5, b=5))
         st.plotly_chart(fig_tree, use_container_width=True)
 
     with col_u1_b:
-        st.markdown("#### Catálogo Auditado con Datos de Cliente Protegidos")
-        tabla_u1 = df_f[["sku_id", "categoria", "producto", "marca", "Cliente", "Teléfono", "stock_actual", "costo_original", "precio_venta"]].rename(
-            columns={"sku_id": "SKU", "categoria": "Categoría", "producto": "Producto", "marca": "Marca", "stock_actual": "Stock", "costo_original": "Costo ($)", "precio_venta": "Venta ($)"}
+        st.markdown("#### Inventario General de Productos")
+        tabla_u1 = df_f[["sku_id", "categoria", "producto", "marca", "stock_actual", "costo_original", "precio_venta"]].rename(
+            columns={
+                "sku_id": "SKU",
+                "categoria": "Categoría",
+                "producto": "Producto",
+                "marca": "Marca",
+                "stock_actual": "Stock",
+                "costo_original": "Costo ($)",
+                "precio_venta": "Venta ($)"
+            }
         )
-        st.dataframe(tabla_u1, use_container_width=True, height=420, hide_index=True)
+        st.dataframe(tabla_u1, use_container_width=True, height=390, hide_index=True)
+
+    st.divider()
+    st.markdown("#### Registro de Pedidos y Clientes Frecuentes")
+    c_ped1, c_ped2 = st.columns([1.8, 1])
+    with c_ped1:
+        st.dataframe(df_pedidos, use_container_width=True, height=310, hide_index=True)
+    with c_ped2:
+        resumen_cli = df_pedidos.groupby("Tipo de Cliente", as_index=False).agg(
+            Pedidos=("Folio", "count"),
+            Unidades=("Cantidad", "sum"),
+            Monto_Total=("Total ($)", "sum")
+        )
+        fig_cli = px.pie(
+            resumen_cli,
+            names="Tipo de Cliente",
+            values="Monto_Total",
+            hole=0.45,
+            title="Participación en Ventas por Tipo de Cliente"
+        )
+        fig_cli.update_layout(height=310, margin=dict(t=40, b=10))
+        st.plotly_chart(fig_cli, use_container_width=True)
 
 # ------------------------------------------------------------------------------
 # UNIDAD 2: ESTADÍSTICA DESCRIPTIVA Y EXPLORATORIA (EDA)
@@ -823,12 +859,12 @@ with u6:
             ],
             "Peso": ["10 pts", "10 pts", "15 pts", "10 pts", "15 pts", "40 pts"],
             "Evidencia Implementada en Tienda TochoMorocho": [
-                "Diagnóstico propio de Tienda TochoMorocho (50 SKUs, $83,864 MXN), taxonomía completa de variables, diagrama de flujo y censura activa de Cliente y Teléfono + anonimización de bodegas.",
+                "Diagnóstico operativo de Tienda TochoMorocho (50 SKUs, $83,864 MXN), taxonomía de variables, inventario general, historial de pedidos con resguardo de datos de clientes y control de almacenes.",
                 "Media ($366.36), mediana ($165.00), DE ($872.30), rango ($5,804), histograma + boxplot, violín por departamento y detección de outliers con Regla de Tukey ($470.00).",
                 "Imputación por mediana ($165.00) en 3 NaN, limpieza de 'AGOTADO' a 0, capping en $456.88 (-87.0% en DE), escalamiento Z-score y Min-Max, tabla Antes vs. Después y descarga CSV.",
                 "Prueba t de Welch con IC 95% (t=0.6187, p=0.5402), regresión OLS (r=0.9910 sin extremos), gráfico de residuos para supuestos y advertencia explícita de no causalidad.",
                 "K-Means con selección óptima en k=5 mediante Coeficiente de Silueta (0.4055), proyección PCA 2D, espacio 3D interactivo, nombres propios y acción distinta por segmento.",
-                "App publicada en Streamlit Cloud con banner ilustrado SVG, tarjetas narrativas estilizadas, filtros reactivos, buscador, simulador financiero de liquidez y recomendaciones sustentadas."
+                "App publicada en Streamlit Cloud con diseño ejecutivo, filtros reactivos, buscador, simulador financiero de liquidez y recomendaciones sustentadas."
             ]
         })
         st.dataframe(rubrica_df, use_container_width=True, hide_index=True)
