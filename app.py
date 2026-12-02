@@ -537,7 +537,7 @@ st.markdown(f"""
     <div class="kpi-card violet">
         <div class="kpi-label">Capital en Inventario</div>
         <div class="kpi-value">${cap_inv:,.2f}</div>
-        <span class="kpi-pill violet">{int(df_f['stock_actual'].sum())} uds disponibles</span>
+        <span class="kpi-pill violet">{int(df_f['stock_actual'].sum())} unidades disponibles</span>
     </div>
     <div class="kpi-card green">
         <div class="kpi-label">Ingreso Potencial</div>
@@ -636,14 +636,14 @@ with u1:
 
     with col_u1_b:
         st.markdown("#### Inventario General de Productos")
-        tabla_u1 = df_f[["sku_id", "categoria", "producto", "marca", "stock_actual", "costo_original", "precio_venta"]].rename(
+        tabla_u1 = df_f[["sku_id", "categoria", "producto", "marca", "stock_actual", "costo_imputado", "precio_venta"]].rename(
             columns={
                 "sku_id": "SKU",
                 "categoria": "Categoría",
                 "producto": "Producto",
                 "marca": "Marca",
                 "stock_actual": "Stock",
-                "costo_original": "Costo ($)",
+                "costo_imputado": "Costo ($)",
                 "precio_venta": "Venta ($)"
             }
         )
@@ -736,10 +736,11 @@ with u2:
         st.plotly_chart(fig_hist, use_container_width=True)
 
     with c_u2_2:
-        fig_box_cat = px.violin(
-            df_f, x="categoria", y="margen_pct", color="categoria", box=True, points="all",
-            labels={"margen_pct": "Margen Bruto (%)", "categoria": ""},
-            title="Comparación de Margen (%) entre Departamentos"
+        fig_box_cat = px.box(
+            df_f, x="categoria", y="margen_pct", color="categoria",
+            color_discrete_sequence=["#60a5fa", "#10b981", "#38bdf8", "#f59e0b", "#a78bfa"],
+            labels={"margen_pct": "Margen Bruto (%)", "categoria": "Departamento"},
+            title="Boxplot Comparativo de Margen (%) por Departamento"
         )
         fig_box_cat.update_layout(showlegend=False, xaxis_title="", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_box_cat, use_container_width=True)
@@ -874,17 +875,20 @@ with u4:
         </div>
         """, unsafe_allow_html=True)
 
-    col_u4_1, col_u4_2 = st.columns([1.4, 1.15])
+    # Fila 1: Dispersión y Ajuste OLS + Tabla de Parámetros
+    col_u4_1, col_u4_2 = st.columns([1.45, 1.1])
     with col_u4_1:
         sin_elec = st.checkbox("Excluir equipos de alto desembolso (Pantalla 50 pulg, Bocina JBL, Batería, Aspiradora)", value=True)
         df_reg = df_f[~df_f["sku_id"].isin([47, 48, 49, 50])] if sin_elec else df_f
         fig_ols = px.scatter(
-            df_reg, x="costo_limpio", y="precio_venta", color="categoria", trendline="ols",
-            hover_data=["marca", "margen_pct"],
-            labels={"costo_limpio": "Costo Ajustado ($ MXN)", "precio_venta": "Precio de Venta ($ MXN)", "categoria": "Departamento"},
-            title="Relación Costo de Adquisición vs. Precio al Público"
+            df_reg, x="costo_limpio", y="precio_venta", trendline="ols",
+            color_discrete_sequence=["#10b981"],
+            hover_data=["marca", "categoria", "margen_pct"],
+            labels={"costo_limpio": "Costo Ajustado ($ MXN)", "precio_venta": "Precio de Venta ($ MXN)"},
+            title="Dispersión y Ajuste OLS (Costo vs. Precio al Público)"
         )
-        fig_ols.update_layout(legend=dict(orientation="h", y=-0.22), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+        fig_ols.update_traces(marker=dict(size=9, opacity=0.88))
+        fig_ols.update_layout(height=410, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_ols, use_container_width=True)
 
     with col_u4_2:
@@ -905,17 +909,53 @@ with u4:
         })
         st.dataframe(param_df, use_container_width=True, hide_index=True)
 
+    # Fila 2: Boxplot Comparativo (Con Rotación vs. Sin Movimiento) + Histograma y Densidad de Residuos
+    col_u4_3, col_u4_4 = st.columns(2)
+    with col_u4_3:
+        df_rot_comp = df_f[df_f["estado_rotacion"].isin(["Con rotación", "Sin movimiento"])].copy()
+        fig_box_rot = px.box(
+            df_rot_comp, x="estado_rotacion", y="margen_pct", color="estado_rotacion",
+            color_discrete_map={"Con rotación": "#60a5fa", "Sin movimiento": "#10b981"},
+            labels={"estado_rotacion": "Estatus de Rotación", "margen_pct": "Margen Bruto (%)"},
+            title="Boxplot Comparativo de Márgenes (Con Rotación vs. Sin Movimiento)"
+        )
+        fig_box_rot.update_layout(height=360, showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+        st.plotly_chart(fig_box_rot, use_container_width=True)
+
+    with col_u4_4:
         df_reg_res = df_reg.copy()
         df_reg_res["predicho"] = intercept + slope * df_reg_res["costo_limpio"]
         df_reg_res["residuo"] = df_reg_res["precio_venta"] - df_reg_res["predicho"]
-        fig_res = px.scatter(
-            df_reg_res, x="predicho", y="residuo", color="categoria",
-            labels={"predicho": "Precio Esperado ($)", "residuo": "Desviación ($)"},
-            title="Desviaciones de Precio por Producto"
+        residuos = df_reg_res["residuo"].dropna()
+
+        fig_res_hist = go.Figure()
+        fig_res_hist.add_trace(go.Histogram(
+            x=residuos,
+            nbinsx=14,
+            name="Frecuencia",
+            marker_color="rgba(129, 140, 248, 0.65)",
+            marker_line=dict(color="rgba(255,255,255,0.45)", width=1)
+        ))
+        if len(residuos) > 2 and residuos.std() > 0:
+            kde = stats.gaussian_kde(residuos)
+            x_grid = np.linspace(residuos.min(), residuos.max(), 120)
+            bin_width = (residuos.max() - residuos.min()) / 14
+            y_kde = kde(x_grid) * len(residuos) * bin_width
+            fig_res_hist.add_trace(go.Scatter(
+                x=x_grid, y=y_kde, mode="lines", name="Densidad",
+                line=dict(color="#a78bfa", width=2.5)
+            ))
+        fig_res_hist.add_vline(x=0, line_dash="dash", line_color="#f59e0b", line_width=2)
+        fig_res_hist.update_layout(
+            height=360,
+            showlegend=False,
+            xaxis_title="Desviación de Precio ($ MXN)",
+            yaxis_title="Cantidad de Productos",
+            title="Histograma y Densidad de Residuos (Distribución de Desviaciones)",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)"
         )
-        fig_res.add_hline(y=0, line_dash="dash", line_color="#94a3b8")
-        fig_res.update_layout(height=250, showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig_res, use_container_width=True)
+        st.plotly_chart(fig_res_hist, use_container_width=True)
 
 # ------------------------------------------------------------------------------
 # SECCIÓN 5: ESTRATEGIA POR SEGMENTO Y SIMULACIÓN DE LIQUIDEZ
