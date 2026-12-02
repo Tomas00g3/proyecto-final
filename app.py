@@ -1002,19 +1002,38 @@ with u5:
         fig_pca.update_layout(height=390, legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig_pca, use_container_width=True)
 
-    fig_3d = px.scatter_3d(
-        df_f, x="costo_limpio", y="margen_pct", z="stock_actual",
-        color="seg_ver", hover_name="marca",
-        labels={"costo_limpio": "Costo ($)", "margen_pct": "Margen (%)", "stock_actual": "Stock (Uds)", "seg_ver": "Segmento"},
-        title="Distribución Tridimensional del Inventario (Costo × Margen % × Stock en Bodega)"
-    )
-    fig_3d.update_layout(
-        height=520,
-        margin=dict(l=10, r=10, b=40, t=45),
-        legend=dict(orientation="h", y=-0.08, x=0.05),
-        paper_bgcolor="rgba(0,0,0,0)"
-    )
-    st.plotly_chart(fig_3d, use_container_width=True)
+    col_u5_box1, col_u5_box2 = st.columns(2)
+    with col_u5_box1:
+        fig_box_stock = px.box(
+            df_f, x="seg_ver", y="stock_actual", color="seg_ver",
+            color_discrete_sequence=["#60a5fa", "#10b981", "#38bdf8", "#f59e0b", "#a78bfa"],
+            labels={"seg_ver": "Segmento Comercial", "stock_actual": "Existencias en Bodega (Uds)"},
+            title="Boxplot Comparativo de Existencias (Stock) por Segmento"
+        )
+        fig_box_stock.update_layout(
+            height=420,
+            showlegend=False,
+            xaxis_title="",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)"
+        )
+        st.plotly_chart(fig_box_stock, use_container_width=True)
+
+    with col_u5_box2:
+        fig_box_marg = px.box(
+            df_f, x="seg_ver", y="margen_pct", color="seg_ver",
+            color_discrete_sequence=["#60a5fa", "#10b981", "#38bdf8", "#f59e0b", "#a78bfa"],
+            labels={"seg_ver": "Segmento Comercial", "margen_pct": "Margen Bruto (%)"},
+            title="Boxplot Comparativo de Margen (%) por Segmento"
+        )
+        fig_box_marg.update_layout(
+            height=420,
+            showlegend=False,
+            xaxis_title="",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)"
+        )
+        st.plotly_chart(fig_box_marg, use_container_width=True)
 
     st.markdown("#### Resumen Ejecutivo y Directriz Comercial por Segmento")
     resumen_k = df_f.groupby("seg_ver", as_index=False).agg(
